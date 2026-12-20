@@ -34,6 +34,25 @@ LIMIT @Limit;";
             }
         }
 
+        public async Task<Cliente> ObterPorIdAsync(int codigo)
+        {
+            const string sql = @"
+SELECT codigo AS Codigo, razaosocial AS RazaoSocial, nomefantasia AS NomeFantasia,
+       endereco AS Endereco, numero AS Numero, complemento AS Complemento,
+       bairro AS Bairro, cidade AS Cidade, estado AS Estado,
+       telefone AS Telefone, fax AS Fax, contato AS Contato,
+       cgc AS Cgc, insc AS Insc, cep AS Cep, email AS Email,
+       datacadastro AS DataCadastro, obs AS Obs, vendedor AS Vendedor, codvendedor AS CodVendedor
+FROM cad_clientes
+WHERE codigo = @Codigo
+LIMIT 1;";
+            using (var conn = _factory.CreateConnection())
+            {
+                await conn.OpenAsync();
+                return await conn.QueryFirstOrDefaultAsync<Cliente>(sql, new { Codigo = codigo });
+            }
+        }
+
         public async Task<int> InserirAsync(Cliente c)
         {
             const string sql = @"

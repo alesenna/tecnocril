@@ -5,6 +5,7 @@ using Tecnocril.Domain.Enums;
 using Tecnocril.Services.Security;
 using Tecnocril.WinForms.Forms.Cadastros;
 using Tecnocril.WinForms.Forms.Comercial;
+using Tecnocril.WinForms.Forms.Obras;
 using Tecnocril.WinForms.Forms.Sistema;
 
 namespace Tecnocril.WinForms.Forms
@@ -69,6 +70,20 @@ namespace Tecnocril.WinForms.Forms
             btnPedido.Enabled = podeProp;
             btnConsumidorFinal.Enabled = podeProp;
 
+            btnCadMedicao.Enabled = podeCons;
+            btnMedicoesObra.Enabled = podeCons;
+            btnMaoObraTerceirizada.Enabled = podeCons;
+            btnFaturarMedicao.Enabled = podeCons;
+            btnFichaObra.Enabled = podeCons;
+            btnTransferenciasObra.Enabled = podeCons;
+
+            mnuCadMedicao.Enabled = podeCons;
+            mnuMedicoesObra.Enabled = podeCons;
+            mnuMaoObraTerceirizada.Enabled = podeCons;
+            mnuFaturarMedicao.Enabled = podeCons;
+            mnuFichaObra.Enabled = podeCons;
+            mnuTransferenciasObra.Enabled = podeCons;
+
             btnUsuarios.Enabled = podeUtil;
             btnPerfis.Enabled = podeUtil;
             btnLogs.Enabled = podeUtil;
@@ -103,6 +118,12 @@ namespace Tecnocril.WinForms.Forms
         private void MnuOrdemServico_Click(object sender, EventArgs e) => AbrirDialogo(new FrmOrdemServico());
         private void MnuPedido_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPedidos());
         private void MnuConsumidorFinal_Click(object sender, EventArgs e) => AbrirDialogo(new FrmConsumidorFinal());
+        private void MnuCadMedicao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMedicoes());
+        private void MnuMedicoesObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMedicoesObra());
+        private void MnuMaoObraTerceirizada_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMaoObraTerceirizada());
+        private void MnuFaturarMedicao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFaturamento());
+        private void MnuFichaObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFichaObra());
+        private void MnuTransferenciasObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmTransferenciasObra());
         private void MnuUsuarios_Click(object sender, EventArgs e) => AbrirDialogo(new FrmUsuarios());
         private void MnuPerfis_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPerfis());
         private void MnuLogs_Click(object sender, EventArgs e) => AbrirDialogo(new FrmLogs());
@@ -116,7 +137,7 @@ namespace Tecnocril.WinForms.Forms
 
         private void MnuEtapaFutura_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo planejado para as próximas etapas da migração (Etapas 3 a 7).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Módulo planejado para as próximas etapas da migração (Etapas 5 a 7).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void MnuTrocarUsuario_Click(object sender, EventArgs e)

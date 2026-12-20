@@ -32,6 +32,14 @@
     <EmbeddedResource Include="Reports\PedidoConsumidorFinal.rdlc" />
     <EmbeddedResource Include="Reports\DuplicataConsumidorFinal.rdlc" />
     <EmbeddedResource Include="Reports\ReciboConsumidorFinal.rdlc" />
+    <EmbeddedResource Include="Reports\MedicaoObra.rdlc" />
+    <EmbeddedResource Include="Reports\AcertoMaoObraTerceirizada.rdlc" />
+    <EmbeddedResource Include="Reports\FichaObra.rdlc" />
+    <EmbeddedResource Include="Reports\FaturaMedicao.rdlc" />
+    <EmbeddedResource Include="Reports\DocumentoTransferencia.rdlc" />
+    <EmbeddedResource Include="Reports\TransferenciaBranco.rdlc" />
+    <EmbeddedResource Include="Reports\ResumoTransferenciasObra.rdlc" />
+    <EmbeddedResource Include="Reports\RelacaoPedidosPrevistos.rdlc" />
     <EmbeddedResource Include="Resources\logo_tecnocril.jpg" />
   </ItemGroup>
 </Project>

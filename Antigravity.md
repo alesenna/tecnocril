@@ -52,8 +52,8 @@ O **Tecnocril** é um ERP administrativo desktop para **Indústria, Comércio e 
 | Modelagem MySQL 8.0 + DDL + Migrador `BANCOS` + `Arquivo` | **Concluído** | `database/01_schema_tecnocril.sql` (84 tabelas), `02_foreign_keys_tecnocril.sql` e `src/Tecnocril.ParadoxToMySql` (434.349 registros validados, zero perda) |
 | **Etapa 1:** Arquitetura 5 projetos + Login + Principal + Usuários/Perfis/Logs + ReportViewer | **Concluído** | Padrão idêntico ao Boa Vista (`src/Tecnocril.sln`, `Dapper`, `App.config`, `*.Designer.cs`) |
 | **Etapa 2:** Cadastros Base (Clientes, Fornecedores, Vendedores, Produtos+Associados, Cores, Cond. Pgto, Funcionários+Subtabelas, Cargos/Setores, Guia CEP) | **Concluído** | Com máscara/validação CPF/CNPJ no `Leave`, ViaCEP API e ordenação clicável em todos os grids |
-| **Etapa 3:** Comercial (Propostas `[F1]`, Ordem de Serviço `[F2]`, Pedidos `[F3]`, Consumidor Final) | **Concluído** | Fluxo fiel ao Delphi 7 (abas, `MATERIALJUNTO`, `obra_fornecimentos`, duplicatas `fin_contas_receber`, ordenação na Pesquisa, CPF/CNPJ e CEP Correios) |
-| **Etapa 4:** Indústria, Estoque & Ferramentas | **Próxima** | — |
-| **Etapa 5:** Obras, Medições, Empreiteiros & Fechamento | **Pendente** | — |
-| **Etapa 6:** Faturamento, Contas a Receber/Pagar, Compras, Comissões & Fluxo | **Pendente** | — |
+| **Etapa 3:** Comercial (Propostas `[F1]`, Ordem de Serviço `[F2]`, Pedidos `[F3]`, Consumidor Final) + 10 RDLCs | **Concluído** | Fluxo fiel ao Delphi 7 (abas, `MATERIALJUNTO`, `obra_fornecimentos`, duplicatas `fin_contas_receber`, ordenação na Pesquisa, CPF/CNPJ, CEP Correios e 10 relatórios RDLC validados em PDF) |
+| **Etapa 4:** Consumo de Obra (`Cadastrar Medição`, `Medições de Obras`, `Mão de Obra Terceirizada`, `Faturar Medição`, `Ficha de Obra`, `Relação Diária de Materiais Transferidos`) + 8 RDLCs | **Concluído** | 6 telas completas com abas e regras fiéis ao Delphi 7, correções de bugs legados, ordenação clicável em todos os grids, CPF/CNPJ e CEP Correios, e 8 novos relatórios RDLC (+ reuso de Duplicata e Recibo) — 18/18 PDFs validados |
+| **Etapa 5:** Indústria, Estoque & Ferramentas | **Próxima** | — |
+| **Etapa 6:** Financeiro (Contas a Receber/Pagar, Compras, Comissões, Fechamento & Fluxo) | **Pendente** | — |
 | **Etapa 7:** RH, Controle de Horas & Folha de Pagamento | **Pendente** | — |
