@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources><DataSource Name="TecnocrilDS"><ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local Connection */</ConnectString></ConnectionProperties></DataSource></DataSources>
+  <DataSets>
+    <DataSet Name="HeaderDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="Logo"><DataField>Logo</DataField><rd:TypeName>System.Byte[]</rd:TypeName></Field>
+        <Field Name="Competencia"><DataField>Competencia</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="PeriodoPonto"><DataField>PeriodoPonto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Chapa"><DataField>Chapa</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Funcionario"><DataField>Funcionario</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Funcao"><DataField>Funcao</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Setor"><DataField>Setor</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="DataAdmissao"><DataField>DataAdmissao</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="SalarioHora"><DataField>SalarioHora</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="TotalVencimentos"><DataField>TotalVencimentos</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="TotalDescontos"><DataField>TotalDescontos</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="SalarioLiquido"><DataField>SalarioLiquido</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="TotalFinalReceber"><DataField>TotalFinalReceber</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="BaseInss"><DataField>BaseInss</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="BaseFgts"><DataField>BaseFgts</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="DepositoFgts"><DataField>DepositoFgts</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="EventosDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="Codigo"><DataField>Codigo</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Descricao"><DataField>Descricao</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Referencia"><DataField>Referencia</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Vencimento"><DataField>Vencimento</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Desconto"><DataField>Desconto</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Image Name="ImgLogo"><Source>Database</Source><Value>=First(Fields!Logo.Value, "HeaderDS")</Value><MIMEType>image/jpeg</MIMEType><Sizing>FitProportional</Sizing><Top>0.1cm</Top><Left>0.1cm</Left><Height>1.55cm</Height><Width>3.6cm</Width></Image>
+          <Textbox Name="TxtTit">
+            <Top>0.1cm</Top><Left>3.9cm</Left><Height>1.55cm</Height><Width>14.9cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>DEMONSTRATIVO DE PAGAMENTO DE SALÁRIO (CONTRACHEQUE)</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>2pt</SpaceBefore><TextRuns><TextRun><Value>TECNOCRIL INDÚSTRIA E COMÉRCIO DE TINTAS LTDA  |  CNPJ: 41.753.559/0001-70</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Competência: " &amp; First(Fields!Competencia.Value, "HeaderDS") &amp; "   |   Período Ponto: " &amp; First(Fields!PeriodoPonto.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+          </Textbox>
+          <Textbox Name="TxtFunc">
+            <Top>1.8cm</Top><Left>0.1cm</Left><Height>1.4cm</Height><Width>18.7cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>="Chapa: " &amp; First(Fields!Chapa.Value, "HeaderDS") &amp; "   |   Empregado: " &amp; First(Fields!Funcionario.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>3pt</SpaceBefore><TextRuns><TextRun><Value>="Função: " &amp; First(Fields!Funcao.Value, "HeaderDS") &amp; "   |   Setor: " &amp; First(Fields!Setor.Value, "HeaderDS") &amp; "   |   Admissão: " &amp; First(Fields!DataAdmissao.Value, "HeaderDS") &amp; "   |   Salário/Hora: " &amp; Format(First(Fields!SalarioHora.Value, "HeaderDS"), "C2")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+            <Style><Border><Style>Solid</Style></Border><PaddingLeft>5pt</PaddingLeft><PaddingTop>3pt</PaddingTop></Style>
+          </Textbox>
+          <Tablix Name="TablixEv">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>1.8cm</Width></TablixColumn>
+                <TablixColumn><Width>8.9cm</Width></TablixColumn>
+                <TablixColumn><Width>2.2cm</Width></TablixColumn>
+                <TablixColumn><Width>2.9cm</Width></TablixColumn>
+                <TablixColumn><Width>2.9cm</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.58cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="EH1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Cód.</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="EH2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Descrição do Evento</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="EH3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Ref.</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="EH4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Vencimentos</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="EH5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Descontos</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.5cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="ED1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Codigo.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="ED2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Descricao.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="ED3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Referencia.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="ED4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIf(Fields!Vencimento.Value &gt; 0, Format(Fields!Vencimento.Value, "N2"), "")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="ED5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIf(Fields!Desconto.Value &gt; 0, Format(Fields!Desconto.Value, "N2"), "")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy><TablixMembers><TablixMember><KeepWithGroup>After</KeepWithGroup></TablixMember><TablixMember><Group Name="Details"/></TablixMember></TablixMembers></TablixRowHierarchy>
+            <DataSetName>EventosDS</DataSetName>
+            <Top>3.4cm</Top><Left>0.1cm</Left><Height>1.08cm</Height><Width>18.7cm</Width>
+          </Tablix>
+          <Textbox Name="TxtTotais">
+            <Top>4.7cm</Top><Left>0.1cm</Left><Height>1.8cm</Height><Width>18.7cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>="Total de Vencimentos: " &amp; Format(First(Fields!TotalVencimentos.Value, "HeaderDS"), "C2") &amp; "   |   Total de Descontos: " &amp; Format(First(Fields!TotalDescontos.Value, "HeaderDS"), "C2")</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph>
+              <Paragraph><SpaceBefore>3pt</SpaceBefore><TextRuns><TextRun><Value>="LÍQUIDO A RECEBER: " &amp; Format(First(Fields!TotalFinalReceber.Value, "HeaderDS"), "C2")</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight><Color>#166534</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph>
+              <Paragraph><SpaceBefore>4pt</SpaceBefore><TextRuns><TextRun><Value>="Base INSS: " &amp; Format(First(Fields!BaseInss.Value, "HeaderDS"), "C2") &amp; "   |   Base FGTS: " &amp; Format(First(Fields!BaseFgts.Value, "HeaderDS"), "C2") &amp; "   |   FGTS do Mês (8%): " &amp; Format(First(Fields!DepositoFgts.Value, "HeaderDS"), "C2")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+            <Style><BackgroundColor>#F8FAFC</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>4pt</PaddingTop></Style>
+          </Textbox>
+          <Textbox Name="TxtAssin">
+            <Top>6.85cm</Top><Left>0.1cm</Left><Height>1.6cm</Height><Width>18.7cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>Declaro ter recebido a importância líquida discriminada neste demonstrativo de pagamento.</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>18pt</SpaceBefore><TextRuns><TextRun><Value>Data: ____/____/________          Assinatura do Empregado: _______________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+            <Style><Border><Style>Solid</Style></Border><PaddingLeft>6pt</PaddingLeft><PaddingTop>4pt</PaddingTop></Style>
+          </Textbox>
+        </ReportItems>
+        <Height>8.7cm</Height>
+      </Body>
+      <Width>18.9cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth><LeftMargin>1cm</LeftMargin><RightMargin>1cm</RightMargin><TopMargin>1cm</TopMargin><BottomMargin>1cm</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>

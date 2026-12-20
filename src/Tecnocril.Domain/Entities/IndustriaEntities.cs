@@ -126,42 +126,6 @@ namespace Tecnocril.Domain.Entities
         public string PropN { get; set; }
     }
 
-    public sealed class CompraFornecedor
-    {
-        public int Codigo { get; set; }
-        public string PedidoN { get; set; }
-        public string Cod2Pedido { get; set; } // Nº da Nota Fiscal na conferência
-        public int? CodFornecedor { get; set; }
-        public string NomeFornecedor { get; set; }
-        public string NomeVendPed { get; set; }
-        public string NomeTrans { get; set; }
-        public string NomePrazo { get; set; }
-        public DateTime? DataPedido { get; set; }
-        public DateTime? DataSaida { get; set; }      // Data de Chegada na conferência
-        public DateTime? DataFechamento { get; set; } // Data Emissão NF na conferência
-        public DateTime? PrevDescarga { get; set; }
-        public string NomeForNf { get; set; }         // Posição: "PENDENTE" ou "ENTREGUE"
-        public string RazaoCliNota { get; set; }      // Nº Conhecimento de Embarque na conferência
-        public string ObsCliente1 { get; set; }       // Obs. Compra
-        public decimal ValorBruto { get; set; }
-        public decimal ValorLiquido { get; set; }
-    }
-
-    public sealed class CompraFornecedorItem
-    {
-        public int CodigoProdPed { get; set; }
-        public int CodPedido1 { get; set; }
-        public string Cod2Pedido { get; set; }
-        public int? Produto { get; set; } // FK prod_materias_primas.codmateriaprima
-        public string DescProd { get; set; }
-        public decimal Quant { get; set; }
-        public decimal ValorFor { get; set; }
-        public decimal TotalFor { get; set; }
-        public string ObsProduto { get; set; }
-        public string Comp { get; set; } = "N"; // "S" = atualizado no estoque
-        public DateTime? DataEntrada { get; set; }
-    }
-
     public sealed class Formulacao
     {
         public int CodFormulacao { get; set; }

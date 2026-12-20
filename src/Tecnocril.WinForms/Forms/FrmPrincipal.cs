@@ -9,6 +9,7 @@ using Tecnocril.WinForms.Forms.Ferramentas;
 using Tecnocril.WinForms.Forms.Financeiro;
 using Tecnocril.WinForms.Forms.Industria;
 using Tecnocril.WinForms.Forms.Obras;
+using Tecnocril.WinForms.Forms.Rh;
 using Tecnocril.WinForms.Forms.Sistema;
 
 namespace Tecnocril.WinForms.Forms
@@ -53,7 +54,7 @@ namespace Tecnocril.WinForms.Forms
             mnuIndustria.Enabled = podeForm || podeEst;
             mnuObras.Enabled = podeCons || podeProd;
             mnuFinanceiro.Enabled = podeCRec || podeCPag;
-            mnuFolha.Enabled = podeFolha;
+            mnuFolha.Enabled = podeFolha || podeProd;
             mnuUsuarios.Enabled = podeUtil;
             mnuPerfis.Enabled = podeUtil;
             mnuLogs.Enabled = podeUtil;
@@ -97,13 +98,23 @@ namespace Tecnocril.WinForms.Forms
             mnuFechamentoObra.Enabled = podeFechamento;
             mnuPosicaoFinanceiraObra.Enabled = podeFechamento || podeCRec;
 
-            // Financeiro (Etapa 7A)
+            // Financeiro (Etapa 7A / 7B)
             btnContasReceber.Enabled = podeCRec;
             mnuContasReceber.Enabled = podeCRec;
             btnContasPagar.Enabled = podeCPag;
             mnuContasPagar.Enabled = podeCPag;
             btnFluxoCaixa.Enabled = podeCRec || podeCPag;
             mnuFluxoCaixa.Enabled = podeCRec || podeCPag;
+            btnComprasFornecedor.Enabled = podeCPag;
+            mnuComprasFornecedor.Enabled = podeCPag;
+            btnComissoesVendedores.Enabled = podeCPag || podeCRec;
+            mnuComissoesVendedores.Enabled = podeCPag || podeCRec;
+
+            // RH / Controle de Horas / Folha (Etapa 7B)
+            btnControleHoras.Enabled = podeFolha || podeProd;
+            mnuControleHoras.Enabled = podeFolha || podeProd;
+            btnFolhaPagamento.Enabled = podeFolha;
+            mnuFolhaPagamento.Enabled = podeFolha;
 
             // Formulação (Etapa 5)
             btnOrdemFabricacao.Enabled = podeForm;
@@ -189,10 +200,16 @@ namespace Tecnocril.WinForms.Forms
         private void MnuFechamentoObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFechamentoObra());
         private void MnuPosicaoFinanceiraObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPosicaoFinanceiraObra());
 
-        // Financeiro (Etapa 7A)
+        // Financeiro (Etapa 7A / 7B)
         private void MnuContasReceber_Click(object sender, EventArgs e) => AbrirDialogo(new FrmContasReceber());
         private void MnuContasPagar_Click(object sender, EventArgs e) => AbrirDialogo(new FrmContasPagar());
         private void MnuFluxoCaixa_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFluxoCaixa());
+        private void MnuComprasFornecedor_Click(object sender, EventArgs e) => AbrirDialogo(new FrmComprasFornecedor());
+        private void MnuComissoesVendedores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmComissoesVendedores());
+
+        // RH / Folha de Pagamento (Etapa 7B)
+        private void MnuControleHoras_Click(object sender, EventArgs e) => AbrirDialogo(new FrmControleHoras());
+        private void MnuFolhaPagamento_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFolhaPagamento());
 
         // Formulação e Estoque (Etapa 5)
         private void MnuOrdemFabricacao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmOrdemFabricacao());
@@ -224,11 +241,8 @@ namespace Tecnocril.WinForms.Forms
             else if (e.KeyCode == Keys.F7 && btnContasReceber.Enabled) { e.Handled = true; MnuContasReceber_Click(this, EventArgs.Empty); }
             else if (e.KeyCode == Keys.F8 && btnContasPagar.Enabled) { e.Handled = true; MnuContasPagar_Click(this, EventArgs.Empty); }
             else if (e.KeyCode == Keys.F9 && btnFluxoCaixa.Enabled) { e.Handled = true; MnuFluxoCaixa_Click(this, EventArgs.Empty); }
-        }
-
-        private void MnuEtapaFutura_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("Módulo planejado para a próxima etapa da migração (Etapa 7B — Compras Fornecedor, Comissões e RH / Folha).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else if (e.KeyCode == Keys.F10 && btnControleHoras.Enabled) { e.Handled = true; MnuControleHoras_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F11 && btnFolhaPagamento.Enabled) { e.Handled = true; MnuFolhaPagamento_Click(this, EventArgs.Empty); }
         }
 
         private void MnuTrocarUsuario_Click(object sender, EventArgs e)

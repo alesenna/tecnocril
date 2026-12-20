@@ -60,6 +60,11 @@
     <EmbeddedResource Include="Reports\ContasReceberListagem.rdlc" />
     <EmbeddedResource Include="Reports\ContasPagarListagem.rdlc" />
     <EmbeddedResource Include="Reports\FluxoCaixaExtrato.rdlc" />
+    <EmbeddedResource Include="Reports\PedidoCompraFornecedor.rdlc" />
+    <EmbeddedResource Include="Reports\ComissaoVendedor.rdlc" />
+    <EmbeddedResource Include="Reports\RelatorioPontoHoras.rdlc" />
+    <EmbeddedResource Include="Reports\ContrachequeFolha.rdlc" />
+    <EmbeddedResource Include="Reports\FolhaPagamentoGeral.rdlc" />
     <EmbeddedResource Include="Resources\logo_tecnocril.jpg" />
   </ItemGroup>
 </Project>

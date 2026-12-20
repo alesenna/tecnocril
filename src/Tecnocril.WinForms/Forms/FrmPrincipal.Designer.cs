@@ -53,7 +53,11 @@ namespace Tecnocril.WinForms.Forms
         private ToolStripMenuItem mnuContasReceber;
         private ToolStripMenuItem mnuContasPagar;
         private ToolStripMenuItem mnuFluxoCaixa;
+        private ToolStripMenuItem mnuComprasFornecedor;
+        private ToolStripMenuItem mnuComissoesVendedores;
         private ToolStripMenuItem mnuFolha;
+        private ToolStripMenuItem mnuControleHoras;
+        private ToolStripMenuItem mnuFolhaPagamento;
 
         private ToolStripMenuItem mnuSistema;
         private ToolStripMenuItem mnuUsuarios;
@@ -75,6 +79,7 @@ namespace Tecnocril.WinForms.Forms
         private GroupBox grpEstoque;
         private GroupBox grpFechamento;
         private GroupBox grpFinanceiro;
+        private GroupBox grpRhFolha;
 
         private Button btnProposta;
         private Button btnOrdemServico;
@@ -110,6 +115,10 @@ namespace Tecnocril.WinForms.Forms
         private Button btnContasReceber;
         private Button btnContasPagar;
         private Button btnFluxoCaixa;
+        private Button btnComprasFornecedor;
+        private Button btnComissoesVendedores;
+        private Button btnControleHoras;
+        private Button btnFolhaPagamento;
 
         private Button btnClientes;
         private Button btnFornecedores;
@@ -218,13 +227,22 @@ namespace Tecnocril.WinForms.Forms
             this.mnuContasReceber = new ToolStripMenuItem("Contas a Receber [F7]", null, this.MnuContasReceber_Click);
             this.mnuContasPagar = new ToolStripMenuItem("Contas a Pagar & Despesas Fixas [F8]", null, this.MnuContasPagar_Click);
             this.mnuFluxoCaixa = new ToolStripMenuItem("Fluxo de Caixa & Projeção [F9]", null, this.MnuFluxoCaixa_Click);
+            this.mnuComprasFornecedor = new ToolStripMenuItem("Compras de Fornecedor", null, this.MnuComprasFornecedor_Click);
+            this.mnuComissoesVendedores = new ToolStripMenuItem("Comissões e Despesas de Vendedores", null, this.MnuComissoesVendedores_Click);
             this.mnuFinanceiro.DropDownItems.AddRange(new ToolStripItem[]
             {
-                this.mnuContasReceber, this.mnuContasPagar, new ToolStripSeparator(), this.mnuFluxoCaixa
+                this.mnuContasReceber, this.mnuContasPagar, new ToolStripSeparator(),
+                this.mnuFluxoCaixa, new ToolStripSeparator(),
+                this.mnuComprasFornecedor, this.mnuComissoesVendedores
             });
 
             this.mnuFolha = new ToolStripMenuItem("RH / Folha");
-            this.mnuFolha.DropDownItems.Add(new ToolStripMenuItem("Controle de Horas / Folha de Pagamento (Etapa 7)", null, this.MnuEtapaFutura_Click));
+            this.mnuControleHoras = new ToolStripMenuItem("Controle de Horas / Ponto [F10]", null, this.MnuControleHoras_Click);
+            this.mnuFolhaPagamento = new ToolStripMenuItem("Folha de Pagamento & Adiantamento [F11]", null, this.MnuFolhaPagamento_Click);
+            this.mnuFolha.DropDownItems.AddRange(new ToolStripItem[]
+            {
+                this.mnuControleHoras, this.mnuFolhaPagamento
+            });
 
             this.mnuSistema = new ToolStripMenuItem("Utilitários");
             this.mnuUsuarios = new ToolStripMenuItem("Usuários", null, this.MnuUsuarios_Click);
@@ -345,25 +363,48 @@ namespace Tecnocril.WinForms.Forms
             this.btnPosicaoFinanceiraObra.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
             this.grpFechamento.Controls.AddRange(new Control[] { this.btnFechamentoObra, this.btnPosicaoFinanceiraObra });
 
-            this.grpFinanceiro = new GroupBox { Text = "FINANCEIRO — CONTAS A RECEBER, PAGAR & FLUXO DE CAIXA (ETAPA 7A)", Font = new Font("Segoe UI", 9F, FontStyle.Bold), Location = new Point(22, 570), Size = new Size(1228, 82) };
-            this.btnContasReceber = CriarBotao("CONTAS A RECEBER [F7]", 14, 26, 390, 42, this.MnuContasReceber_Click);
+            this.grpFinanceiro = new GroupBox { Text = "FINANCEIRO — CONTAS, CAIXA, COMPRAS & COMISSÕES (ETAPA 7A / 7B)", Font = new Font("Segoe UI", 9F, FontStyle.Bold), Location = new Point(22, 570), Size = new Size(1228, 82) };
+            this.btnContasReceber = CriarBotao("CONTAS A RECEBER [F7]", 14, 26, 232, 42, this.MnuContasReceber_Click);
             this.btnContasReceber.BackColor = Color.FromArgb(15, 118, 110);
             this.btnContasReceber.ForeColor = Color.White;
             this.btnContasReceber.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 148, 136);
-            this.btnContasPagar = CriarBotao("CONTAS A PAGAR & DESPESAS FIXAS [F8]", 418, 26, 390, 42, this.MnuContasPagar_Click);
+            this.btnContasPagar = CriarBotao("CONTAS A PAGAR [F8]", 256, 26, 232, 42, this.MnuContasPagar_Click);
             this.btnContasPagar.BackColor = Color.FromArgb(153, 27, 27);
             this.btnContasPagar.ForeColor = Color.White;
             this.btnContasPagar.FlatAppearance.MouseOverBackColor = Color.FromArgb(185, 28, 28);
-            this.btnFluxoCaixa = CriarBotao("FLUXO DE CAIXA & PROJEÇÃO [F9]", 822, 26, 390, 42, this.MnuFluxoCaixa_Click);
+            this.btnFluxoCaixa = CriarBotao("FLUXO DE CAIXA [F9]", 498, 26, 232, 42, this.MnuFluxoCaixa_Click);
             this.btnFluxoCaixa.BackColor = Color.FromArgb(30, 58, 138);
             this.btnFluxoCaixa.ForeColor = Color.White;
             this.btnFluxoCaixa.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
-            this.grpFinanceiro.Controls.AddRange(new Control[] { this.btnContasReceber, this.btnContasPagar, this.btnFluxoCaixa });
+            this.btnComprasFornecedor = CriarBotao("COMPRAS FORNECEDOR", 740, 26, 232, 42, this.MnuComprasFornecedor_Click);
+            this.btnComprasFornecedor.BackColor = Color.FromArgb(180, 83, 9);
+            this.btnComprasFornecedor.ForeColor = Color.White;
+            this.btnComprasFornecedor.FlatAppearance.MouseOverBackColor = Color.FromArgb(217, 119, 6);
+            this.btnComissoesVendedores = CriarBotao("COMISSÕES VENDEDORES", 982, 26, 232, 42, this.MnuComissoesVendedores_Click);
+            this.btnComissoesVendedores.BackColor = Color.FromArgb(109, 40, 217);
+            this.btnComissoesVendedores.ForeColor = Color.White;
+            this.btnComissoesVendedores.FlatAppearance.MouseOverBackColor = Color.FromArgb(124, 58, 237);
+            this.grpFinanceiro.Controls.AddRange(new Control[]
+            {
+                this.btnContasReceber, this.btnContasPagar, this.btnFluxoCaixa,
+                this.btnComprasFornecedor, this.btnComissoesVendedores
+            });
+
+            this.grpRhFolha = new GroupBox { Text = "RH — CONTROLE DE HORAS / PONTO & FOLHA DE PAGAMENTO (ETAPA 7B)", Font = new Font("Segoe UI", 9F, FontStyle.Bold), Location = new Point(22, 660), Size = new Size(1228, 78) };
+            this.btnControleHoras = CriarBotao("CONTROLE DE HORAS / PONTO [F10]", 14, 24, 594, 42, this.MnuControleHoras_Click);
+            this.btnControleHoras.BackColor = Color.FromArgb(3, 105, 161);
+            this.btnControleHoras.ForeColor = Color.White;
+            this.btnControleHoras.FlatAppearance.MouseOverBackColor = Color.FromArgb(2, 132, 199);
+            this.btnFolhaPagamento = CriarBotao("FOLHA DE PAGAMENTO, ADIANTAMENTO & CONTRACHEQUES [F11]", 620, 24, 594, 42, this.MnuFolhaPagamento_Click);
+            this.btnFolhaPagamento.BackColor = Color.FromArgb(15, 23, 42);
+            this.btnFolhaPagamento.ForeColor = Color.White;
+            this.btnFolhaPagamento.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
+            this.grpRhFolha.Controls.AddRange(new Control[] { this.btnControleHoras, this.btnFolhaPagamento });
 
             this.pnlConteudo.Controls.AddRange(new Control[]
             {
                 this.grpComercial, this.grpObras, this.grpCadastros, this.grpSistema,
-                this.grpFormulacao, this.grpEstoque, this.grpFechamento, this.grpFinanceiro
+                this.grpFormulacao, this.grpEstoque, this.grpFechamento, this.grpFinanceiro, this.grpRhFolha
             });
 
             // StatusStrip clássico (padrão Boa Vista)
