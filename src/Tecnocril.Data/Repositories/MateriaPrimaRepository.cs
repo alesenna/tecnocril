@@ -236,17 +236,18 @@ ORDER BY {order};";
             const string sql = @"
 SELECT COALESCE(t.qudematentregue, 0) AS QdeSaida,
        t.data AS Data,
-       COALESCE(p.material, f.descricaoproduto, '') AS Material,
+       COALESCE(
+         (SELECT f.descricaoproduto FROM prod_formulacoes f WHERE f.codformulacao = t.codmaterial LIMIT 1),
+         (SELECT p.material FROM cad_produtos p WHERE p.codigomat = t.codmaterial OR p.codformulacao = t.codmaterial LIMIT 1),
+         ''
+       ) AS Material,
        COALESCE(t.qudematdevol, 0) AS Devolvido,
        t.propn AS PropN,
        t.pedidonu AS PedidoNu
 FROM est_transferencias_obra t
-LEFT JOIN cad_produtos p ON p.codigomat = t.codmaterial OR p.codformulacao = t.codmaterial
-LEFT JOIN prod_formulacoes f ON f.codformulacao = t.codmaterial
-WHERE (t.codmaterial = @CodMat OR p.codformulacao = @CodMat)
+WHERE (t.codmaterial = @CodMat OR EXISTS (SELECT 1 FROM cad_produtos p WHERE p.codigomat = t.codmaterial AND p.codformulacao = @CodMat))
   AND (@CodCor IS NULL OR t.codcor IS NULL OR t.codcor = @CodCor)
   AND (@Arq = 1 OR COALESCE(t.origem_arquivo, 0) = 0)
-GROUP BY t.codigo
 ORDER BY t.data DESC, t.codigo DESC
 LIMIT 500;";
             using (var conn = _factory.CreateConnection())

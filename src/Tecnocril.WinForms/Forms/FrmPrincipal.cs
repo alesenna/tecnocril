@@ -6,6 +6,7 @@ using Tecnocril.Services.Security;
 using Tecnocril.WinForms.Forms.Cadastros;
 using Tecnocril.WinForms.Forms.Comercial;
 using Tecnocril.WinForms.Forms.Ferramentas;
+using Tecnocril.WinForms.Forms.Financeiro;
 using Tecnocril.WinForms.Forms.Industria;
 using Tecnocril.WinForms.Forms.Obras;
 using Tecnocril.WinForms.Forms.Sistema;
@@ -89,6 +90,21 @@ namespace Tecnocril.WinForms.Forms
             mnuFichaObra.Enabled = podeCons;
             mnuTransferenciasObra.Enabled = podeCons;
 
+            // Fechamento de Obra (Etapa 6)
+            bool podeFechamento = podeProd || podeCons;
+            btnFechamentoObra.Enabled = podeFechamento;
+            btnPosicaoFinanceiraObra.Enabled = podeFechamento || podeCRec;
+            mnuFechamentoObra.Enabled = podeFechamento;
+            mnuPosicaoFinanceiraObra.Enabled = podeFechamento || podeCRec;
+
+            // Financeiro (Etapa 7A)
+            btnContasReceber.Enabled = podeCRec;
+            mnuContasReceber.Enabled = podeCRec;
+            btnContasPagar.Enabled = podeCPag;
+            mnuContasPagar.Enabled = podeCPag;
+            btnFluxoCaixa.Enabled = podeCRec || podeCPag;
+            mnuFluxoCaixa.Enabled = podeCRec || podeCPag;
+
             // Formulação (Etapa 5)
             btnOrdemFabricacao.Enabled = podeForm;
             btnFormulacaoProduto.Enabled = podeForm;
@@ -170,6 +186,13 @@ namespace Tecnocril.WinForms.Forms
         private void MnuFaturarMedicao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFaturamento());
         private void MnuFichaObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFichaObra());
         private void MnuTransferenciasObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmTransferenciasObra());
+        private void MnuFechamentoObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFechamentoObra());
+        private void MnuPosicaoFinanceiraObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPosicaoFinanceiraObra());
+
+        // Financeiro (Etapa 7A)
+        private void MnuContasReceber_Click(object sender, EventArgs e) => AbrirDialogo(new FrmContasReceber());
+        private void MnuContasPagar_Click(object sender, EventArgs e) => AbrirDialogo(new FrmContasPagar());
+        private void MnuFluxoCaixa_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFluxoCaixa());
 
         // Formulação e Estoque (Etapa 5)
         private void MnuOrdemFabricacao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmOrdemFabricacao());
@@ -197,11 +220,15 @@ namespace Tecnocril.WinForms.Forms
             else if (e.KeyCode == Keys.F2 && btnOrdemServico.Enabled) { e.Handled = true; MnuOrdemServico_Click(this, EventArgs.Empty); }
             else if (e.KeyCode == Keys.F3 && btnPedido.Enabled) { e.Handled = true; MnuPedido_Click(this, EventArgs.Empty); }
             else if (e.KeyCode == Keys.F4 && btnDocTransferencia.Enabled) { e.Handled = true; MnuTransferenciasObra_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F6 && btnFechamentoObra.Enabled) { e.Handled = true; MnuFechamentoObra_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F7 && btnContasReceber.Enabled) { e.Handled = true; MnuContasReceber_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F8 && btnContasPagar.Enabled) { e.Handled = true; MnuContasPagar_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F9 && btnFluxoCaixa.Enabled) { e.Handled = true; MnuFluxoCaixa_Click(this, EventArgs.Empty); }
         }
 
         private void MnuEtapaFutura_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo planejado para as próximas etapas da migração (Etapas 6 e 7).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Módulo planejado para a próxima etapa da migração (Etapa 7B — Compras Fornecedor, Comissões e RH / Folha).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void MnuTrocarUsuario_Click(object sender, EventArgs e)
