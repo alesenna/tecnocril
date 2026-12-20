@@ -5,6 +5,10 @@ SIstemaTecnocril/
 tecnocrilsiteantigo/
 tecnocril_fontes_Delphi/
 
+# Configuracoes locais com credenciais (manter apenas App.config.example)
+src/Tecnocril.WinForms/App.config
+src/Tecnocril.ParadoxToMySql/appsettings.local.json
+
 # Build .NET / Visual Studio
 **/bin/
 **/obj/
@@ -18,8 +22,8 @@ tecnocril_fontes_Delphi/
 packages/
 
 # Outputs temporarios da migracao
-MigracaoMySQL/relatorio_migracao.txt
-MigracaoMySQL/dump_sql/
+database/relatorio_migracao.txt
+database/dump_sql/
 *.db
 *.DB
 *.mb

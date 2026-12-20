@@ -1,0 +1,112 @@
+using System;
+using System.Globalization;
+using System.Windows.Forms;
+using Tecnocril.Domain.Enums;
+using Tecnocril.Services.Security;
+using Tecnocril.WinForms.Forms.Cadastros;
+using Tecnocril.WinForms.Forms.Sistema;
+
+namespace Tecnocril.WinForms.Forms
+{
+    public partial class FrmPrincipal : Form
+    {
+        private static readonly CultureInfo PtBr = new CultureInfo("pt-BR");
+
+        public bool SolicitarTrocaUsuario { get; private set; }
+
+        public FrmPrincipal()
+        {
+            InitializeComponent();
+            if (DesignModeHelper.IsDesignMode)
+                return;
+
+            DoubleBuffered = true;
+            AplicarPermissoes();
+            AtualizarDataHoraStatus();
+        }
+
+        private void AplicarPermissoes()
+        {
+            bool podeCad = SessaoAtual.PodeAcessar(ModuloSistema.Cadastro);
+            bool podeProp = SessaoAtual.PodeAcessar(ModuloSistema.Proposta);
+            bool podeForm = SessaoAtual.PodeAcessar(ModuloSistema.Formulacao);
+            bool podeEst = SessaoAtual.PodeAcessar(ModuloSistema.Estoque);
+            bool podeCons = SessaoAtual.PodeAcessar(ModuloSistema.Consumo);
+            bool podeProd = SessaoAtual.PodeAcessar(ModuloSistema.Produtividade);
+            bool podeCRec = SessaoAtual.PodeAcessar(ModuloSistema.CReceber);
+            bool podeCPag = SessaoAtual.PodeAcessar(ModuloSistema.CPagar);
+            bool podeFolha = SessaoAtual.PodeAcessar(ModuloSistema.Folha);
+            bool podeUtil = SessaoAtual.PodeAcessar(ModuloSistema.Utilitario);
+
+            lblStatusBoasVindas.Text = "Bem-Vindo ao Sistema Tecnocril";
+            lblStatusUsuario.Text = SessaoAtual.Login;
+            lblStatusPerfil.Text = SessaoAtual.PerfilDescricao;
+            lblStatusPerfilId.Text = SessaoAtual.Usuario?.CodNivel?.ToString() ?? "-";
+
+            mnuCadastros.Enabled = podeCad;
+            mnuComercial.Enabled = podeProp;
+            mnuIndustria.Enabled = podeForm || podeEst;
+            mnuObras.Enabled = podeCons || podeProd;
+            mnuFinanceiro.Enabled = podeCRec || podeCPag;
+            mnuFolha.Enabled = podeFolha;
+            mnuUsuarios.Enabled = podeUtil;
+            mnuPerfis.Enabled = podeUtil;
+            mnuLogs.Enabled = podeUtil;
+
+            btnClientes.Enabled = podeCad;
+            btnFornecedores.Enabled = podeCad;
+            btnVendedores.Enabled = podeCad;
+            btnProdutos.Enabled = podeCad;
+            btnCores.Enabled = podeCad;
+            btnCondPagto.Enabled = podeCad;
+            btnFuncionarios.Enabled = podeCad;
+            btnCargosSetores.Enabled = podeCad;
+            btnGuiaCep.Enabled = podeCad;
+            btnUsuarios.Enabled = podeUtil;
+            btnPerfis.Enabled = podeUtil;
+            btnLogs.Enabled = podeUtil;
+        }
+
+        private void TimerRelogio_Tick(object sender, EventArgs e) => AtualizarDataHoraStatus();
+
+        private void AtualizarDataHoraStatus()
+        {
+            DateTime agora = DateTime.Now;
+            lblStatusHora.Text = agora.ToString("HH:mm");
+            lblStatusData.Text = agora.ToString("dd/MM/yyyy");
+            lblStatusDiaSemana.Text = PtBr.TextInfo.ToTitleCase(agora.ToString("dddd", PtBr));
+        }
+
+        private void AbrirDialogo(Form frm)
+        {
+            using (frm)
+                frm.ShowDialog(this);
+        }
+
+        private void MnuClientes_Click(object sender, EventArgs e) => AbrirDialogo(new FrmClientes());
+        private void MnuFornecedores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFornecedores());
+        private void MnuVendedores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmVendedores());
+        private void MnuProdutos_Click(object sender, EventArgs e) => AbrirDialogo(new FrmProdutos());
+        private void MnuCores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmCores());
+        private void MnuCondPagto_Click(object sender, EventArgs e) => AbrirDialogo(new FrmCondicoesPagamento());
+        private void MnuFuncionarios_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFuncionarios());
+        private void MnuCargosSetores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmCargosSetores());
+        private void MnuGuiaCep_Click(object sender, EventArgs e) => AbrirDialogo(new FrmGuiaCep());
+        private void MnuUsuarios_Click(object sender, EventArgs e) => AbrirDialogo(new FrmUsuarios());
+        private void MnuPerfis_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPerfis());
+        private void MnuLogs_Click(object sender, EventArgs e) => AbrirDialogo(new FrmLogs());
+
+        private void MnuEtapaFutura_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Módulo planejado para as próximas etapas da migração (Etapas 3 a 7).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void MnuTrocarUsuario_Click(object sender, EventArgs e)
+        {
+            SolicitarTrocaUsuario = true;
+            Close();
+        }
+
+        private void MnuSair_Click(object sender, EventArgs e) => Close();
+    }
+}

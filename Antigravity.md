@@ -1,0 +1,59 @@
+# Instruções do Projeto — Tecnocril Indústria e Comércio de Tintas (`Antigravity.md`)
+
+Este arquivo define as diretrizes, restrições, convenções de domínio e estado atual do projeto para orientar qualquer agente ou desenvolvedor durante a migração do sistema legado **Tecnocril** (Delphi 7 + Paradox) seguindo **o mesmo padrão arquitetural do projeto Boa Vista**.
+
+---
+
+## 1. Contexto do Sistema
+
+O **Tecnocril** é um ERP administrativo desktop para **Indústria, Comércio e Aplicação de Tintas/Revestimentos em Obras**, cobrindo:
+- **Cadastros Base:** Clientes, Fornecedores, Vendedores, Produtos e Produtos Associados (`MATERIALJUNTO`), Cores, Condições de Pagamento, Funcionários (Dependentes, Especialidades, Ocorrências), Cargos/Setores e Guia de CEP.
+- **Comercial:** Propostas (`PROPNAP`), Aprovação -> OS / Pedidos / Consumidor Final (`PREPROP`), Fotos e Cláusulas Padrão.
+- **Indústria & Estoque:** Matéria-Prima, Formulação (Receita/BOM), Ordens de Fabricação (OF), Estoque de Produtos Prontos, Transferências Diárias para Obras (`doctransmat`) e Controle de Ferramentas.
+- **Obras:** Medições ($m^2$), Mão de Obra Terceirizada/Empreiteiros e Fechamento/Lucratividade de Obras.
+- **Financeiro:** Faturamento, Contas a Receber, Compras Fornecedor, Contas a Pagar, Despesas Fixas, Comissões de Vendedores e Fluxo de Caixa.
+- **RH / Folha:** Apontamento de Horas Normais/Extras (`CADCONTROLEDEHORAS`), Adiantamento Salarial e Folha de Pagamento (`folhapgtofunc`).
+
+---
+
+## 2. Stack de Destino (Padrão Boa Vista)
+
+| Camada | Tecnologia Alvo |
+|---|---|
+| **Linguagem / UI** | **C# — Windows Forms** (`partial class` + `*.Designer.cs` + `DesignModeHelper`) |
+| **Runtime / Framework** | **.NET Framework 4.8** (`net48`, SDK-style compatível com Visual Studio e `dotnet build`) |
+| **Banco de Dados** | **MySQL 8.0** (`InnoDB`, `utf8mb4`, `utf8mb4_unicode_ci`) |
+| **Acesso a Dados** | **Dapper 2.1.35** + **MySqlConnector 2.6.1** (100% queries parametrizadas, `async/await`) |
+| **Configuração** | String de conexão `TecnocrilMySql` em `App.config` (`App.config.example` versionado; `App.config` ignorado no Git) |
+| **Relatórios** | **ReportViewer (`Microsoft.ReportingServices.ReportViewerControl.Winforms 150.1652.0` / RDLC)** |
+| **Segurança** | Senhas com hash **PBKDF2-SHA256** (upgrade transparente de senhas legadas do Paradox), permissões por módulo (`sys_niveis`) e auditoria em `sys_audit_log` |
+| **UX Padrão** | Máscara e validação de CPF/CNPJ no `Leave`, busca de CEP via API **ViaCEP** (fallback BrasilAPI + base local), ordenação clicável no cabeçalho de todos os `DataGridView` (`SortableBindingList<T>`) |
+| **Arquitetura** | `src/Tecnocril.sln`: `Tecnocril.Domain`, `Tecnocril.Data`, `Tecnocril.Services`, `Tecnocril.WinForms` e `Tecnocril.ParadoxToMySql` |
+
+---
+
+## 3. Regras Invioláveis
+
+1. **Não alterar nem excluir `tecnocril_fontes_Delphi/`** (fontes Delphi 7, `BANCOS/` e `Arquivo/`).
+2. **Proibido SQL concatenado:** toda consulta usa parâmetros Dapper (`@Param`).
+3. **Proibido senhas em texto puro ou versionar `App.config` com credenciais reais.**
+4. **Unificação de `BANCOS` + `Arquivo`:** as 20 tabelas históricas ativas de `Arquivo` são unificadas na mesma tabela MySQL com coluna `origem_arquivo TINYINT(1) DEFAULT 0`, eliminando as 10 telas duplicadas `MT_*`.
+5. **Transações SQL (`BeginTransaction` / `Commit` / `Rollback`)** em operações compostas (aprovação de proposta, baixa de estoque/OF, faturamento + duplicatas, baixa + fluxo de caixa).
+6. **Compatibilidade com Visual Studio Designer:** toda tela em `Tecnocril.WinForms` deve possuir `FrmX.cs` + `FrmX.Designer.cs` e guardar código de runtime com `if (DesignModeHelper.IsDesignMode) return;`.
+7. **Idioma:** código de domínio, mensagens e documentação sempre em **português (pt-BR)**.
+
+---
+
+## 4. Estado Atual da Migração
+
+| Etapa | Status | Detalhes |
+|---|---|---|
+| Mapeamento Delphi 7 & Documentação Paradox (95 tabelas) | **Concluído** | `docs/MAPEAMENTO_SISTEMA_DELPHI.md` e `docs/BANCO_DE_DADOS.md` |
+| Modelagem MySQL 8.0 + DDL + Migrador `BANCOS` + `Arquivo` | **Concluído** | `database/01_schema_tecnocril.sql` (84 tabelas), `02_foreign_keys_tecnocril.sql` e `src/Tecnocril.ParadoxToMySql` (434.349 registros validados, zero perda) |
+| **Etapa 1:** Arquitetura 5 projetos + Login + Principal + Usuários/Perfis/Logs + ReportViewer | **Concluído** | Padrão idêntico ao Boa Vista (`src/Tecnocril.sln`, `Dapper`, `App.config`, `*.Designer.cs`) |
+| **Etapa 2:** Cadastros Base (Clientes, Fornecedores, Vendedores, Produtos+Associados, Cores, Cond. Pgto, Funcionários+Subtabelas, Cargos/Setores, Guia CEP) | **Concluído** | Com máscara/validação CPF/CNPJ no `Leave`, ViaCEP API e ordenação clicável em todos os grids |
+| **Etapa 3:** Comercial (Propostas, Aprovação, OS, Pedidos, Consumidor Final + RDLC) | **Próxima** | — |
+| **Etapa 4:** Indústria, Estoque & Ferramentas | **Pendente** | — |
+| **Etapa 5:** Obras, Medições, Empreiteiros & Fechamento | **Pendente** | — |
+| **Etapa 6:** Faturamento, Contas a Receber/Pagar, Compras, Comissões & Fluxo | **Pendente** | — |
+| **Etapa 7:** RH, Controle de Horas & Folha de Pagamento | **Pendente** | — |
