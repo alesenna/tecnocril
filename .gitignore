@@ -1,9 +1,9 @@
 # Pastas legadas e backups pesados do workspace local (nao versionar)
-backups/
-sistema/
-SIstemaTecnocril/
-tecnocrilsiteantigo/
-tecnocril_fontes_Delphi/
+/backups/
+/sistema/
+/SIstemaTecnocril/
+/tecnocrilsiteantigo/
+/tecnocril_fontes_Delphi/
 
 # Configuracoes locais com credenciais (manter apenas App.config.example)
 src/Tecnocril.WinForms/App.config
