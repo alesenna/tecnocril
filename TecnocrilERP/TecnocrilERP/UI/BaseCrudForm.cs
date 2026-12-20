@@ -18,6 +18,8 @@ namespace TecnocrilERP.UI
         protected FlowLayoutPanel PnlFiltrosExtras;
         protected DataGridView Grid;
 
+        public BaseCrudForm() : this("Cadastro", string.Empty) { }
+
         public BaseCrudForm(string titulo, string subtitulo, string placeholderPesquisa = "Pesquisar...")
         {
             Text = titulo;
