@@ -19,6 +19,10 @@ namespace Tecnocril.WinForms.Forms
         private ToolStripMenuItem mnuGuiaCep;
 
         private ToolStripMenuItem mnuComercial;
+        private ToolStripMenuItem mnuProposta;
+        private ToolStripMenuItem mnuOrdemServico;
+        private ToolStripMenuItem mnuPedido;
+        private ToolStripMenuItem mnuConsumidorFinal;
         private ToolStripMenuItem mnuIndustria;
         private ToolStripMenuItem mnuObras;
         private ToolStripMenuItem mnuFinanceiro;
@@ -34,8 +38,13 @@ namespace Tecnocril.WinForms.Forms
         private Panel pnlBanner;
         private Label lblTituloBanner;
         private Label lblSubBanner;
+        private GroupBox grpComercial;
         private GroupBox grpCadastros;
         private GroupBox grpSistema;
+        private Button btnProposta;
+        private Button btnOrdemServico;
+        private Button btnPedido;
+        private Button btnConsumidorFinal;
         private Button btnClientes;
         private Button btnFornecedores;
         private Button btnVendedores;
@@ -89,7 +98,14 @@ namespace Tecnocril.WinForms.Forms
             });
 
             this.mnuComercial = new ToolStripMenuItem("Comercial");
-            this.mnuComercial.DropDownItems.Add(new ToolStripMenuItem("Propostas / OS / Pedidos (Etapa 3)", null, this.MnuEtapaFutura_Click));
+            this.mnuProposta = new ToolStripMenuItem("Proposta [F1]", null, this.MnuProposta_Click);
+            this.mnuOrdemServico = new ToolStripMenuItem("Ordem de Serviço [F2]", null, this.MnuOrdemServico_Click);
+            this.mnuPedido = new ToolStripMenuItem("Pedido [F3]", null, this.MnuPedido_Click);
+            this.mnuConsumidorFinal = new ToolStripMenuItem("Consumidor Final (Venda)", null, this.MnuConsumidorFinal_Click);
+            this.mnuComercial.DropDownItems.AddRange(new ToolStripItem[]
+            {
+                this.mnuProposta, this.mnuOrdemServico, this.mnuPedido, new ToolStripSeparator(), this.mnuConsumidorFinal
+            });
 
             this.mnuIndustria = new ToolStripMenuItem("Indústria / Estoque");
             this.mnuIndustria.DropDownItems.Add(new ToolStripMenuItem("Formulação / OF / Estoque / Ferramentas (Etapa 4)", null, this.MnuEtapaFutura_Click));
@@ -127,8 +143,16 @@ namespace Tecnocril.WinForms.Forms
             this.lblSubBanner = new Label { Text = "Sistema Administrativo ERP (.NET Framework 4.8 + MySQL 8.0 + ReportViewer RDLC)", Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(180, 198, 220), AutoSize = true, Location = new Point(30, 48) };
             this.pnlBanner.Controls.AddRange(new Control[] { this.lblTituloBanner, this.lblSubBanner });
 
+            // Atalhos Fluxo Principal Comercial (Etapa 3 — igual à barra do legado)
+            this.grpComercial = new GroupBox { Text = "PROPOSTA / NOTA FISCAL (ETAPA 3)", Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Location = new Point(28, 122), Size = new Size(636, 100) };
+            this.btnProposta = CriarBotao("PROPOSTA [F1]", 18, 32, 144, 48, this.MnuProposta_Click);
+            this.btnOrdemServico = CriarBotao("ORD. SERVIÇO [F2]", 172, 32, 144, 48, this.MnuOrdemServico_Click);
+            this.btnPedido = CriarBotao("PEDIDO [F3]", 326, 32, 144, 48, this.MnuPedido_Click);
+            this.btnConsumidorFinal = CriarBotao("CONSUMIDOR FINAL", 480, 32, 138, 48, this.MnuConsumidorFinal_Click);
+            this.grpComercial.Controls.AddRange(new Control[] { this.btnProposta, this.btnOrdemServico, this.btnPedido, this.btnConsumidorFinal });
+
             // Atalhos Cadastros Base (Etapa 2)
-            this.grpCadastros = new GroupBox { Text = "CADASTROS BASE (ETAPA 2)", Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Location = new Point(28, 126), Size = new Size(636, 224) };
+            this.grpCadastros = new GroupBox { Text = "CADASTROS BASE (ETAPA 2)", Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Location = new Point(28, 236), Size = new Size(636, 224) };
             this.btnClientes = CriarBotao("CLIENTES", 18, 34, 190, 44, this.MnuClientes_Click);
             this.btnFornecedores = CriarBotao("FORNECEDORES", 222, 34, 190, 44, this.MnuFornecedores_Click);
             this.btnVendedores = CriarBotao("VENDEDORES", 426, 34, 190, 44, this.MnuVendedores_Click);
@@ -146,7 +170,7 @@ namespace Tecnocril.WinForms.Forms
             });
 
             // Atalhos Administração (Etapa 1)
-            this.grpSistema = new GroupBox { Text = "ADMINISTRAÇÃO E SEGURANÇA (ETAPA 1)", Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Location = new Point(28, 368), Size = new Size(636, 102) };
+            this.grpSistema = new GroupBox { Text = "ADMINISTRAÇÃO E SEGURANÇA (ETAPA 1)", Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Location = new Point(28, 474), Size = new Size(636, 102) };
             this.btnUsuarios = CriarBotao("USUÁRIOS", 18, 34, 144, 42, this.MnuUsuarios_Click);
             this.btnPerfis = CriarBotao("PERFIS / NÍVEIS", 172, 34, 144, 42, this.MnuPerfis_Click);
             this.btnLogs = CriarBotao("LOGS AUDITORIA", 326, 34, 144, 42, this.MnuLogs_Click);
@@ -174,10 +198,12 @@ namespace Tecnocril.WinForms.Forms
             this.AutoScaleDimensions = new SizeF(6F, 13F);
             this.AutoScaleMode = AutoScaleMode.Font;
             this.BackColor = Color.FromArgb(244, 246, 250);
-            this.ClientSize = new Size(920, 560);
-            this.Controls.AddRange(new Control[] { this.grpCadastros, this.grpSistema, this.pnlBanner, this.statusStrip, this.menuStrip });
+            this.ClientSize = new Size(920, 640);
+            this.Controls.AddRange(new Control[] { this.grpComercial, this.grpCadastros, this.grpSistema, this.pnlBanner, this.statusStrip, this.menuStrip });
+            this.KeyPreview = true;
+            this.KeyDown += new KeyEventHandler(this.FrmPrincipal_KeyDown);
             this.MainMenuStrip = this.menuStrip;
-            this.MinimumSize = new Size(760, 560);
+            this.MinimumSize = new Size(760, 640);
             this.Name = "FrmPrincipal";
             this.StartPosition = FormStartPosition.CenterScreen;
             this.Text = "Sistema Administrativo — Tecnocril Indústria e Comércio de Tintas";

@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using Tecnocril.Domain.Enums;
 using Tecnocril.Services.Security;
 using Tecnocril.WinForms.Forms.Cadastros;
+using Tecnocril.WinForms.Forms.Comercial;
 using Tecnocril.WinForms.Forms.Sistema;
 
 namespace Tecnocril.WinForms.Forms
@@ -62,6 +63,12 @@ namespace Tecnocril.WinForms.Forms
             btnFuncionarios.Enabled = podeCad;
             btnCargosSetores.Enabled = podeCad;
             btnGuiaCep.Enabled = podeCad;
+
+            btnProposta.Enabled = podeProp;
+            btnOrdemServico.Enabled = podeProp;
+            btnPedido.Enabled = podeProp;
+            btnConsumidorFinal.Enabled = podeProp;
+
             btnUsuarios.Enabled = podeUtil;
             btnPerfis.Enabled = podeUtil;
             btnLogs.Enabled = podeUtil;
@@ -92,9 +99,20 @@ namespace Tecnocril.WinForms.Forms
         private void MnuFuncionarios_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFuncionarios());
         private void MnuCargosSetores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmCargosSetores());
         private void MnuGuiaCep_Click(object sender, EventArgs e) => AbrirDialogo(new FrmGuiaCep());
+        private void MnuProposta_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPropostas());
+        private void MnuOrdemServico_Click(object sender, EventArgs e) => AbrirDialogo(new FrmOrdemServico());
+        private void MnuPedido_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPedidos());
+        private void MnuConsumidorFinal_Click(object sender, EventArgs e) => AbrirDialogo(new FrmConsumidorFinal());
         private void MnuUsuarios_Click(object sender, EventArgs e) => AbrirDialogo(new FrmUsuarios());
         private void MnuPerfis_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPerfis());
         private void MnuLogs_Click(object sender, EventArgs e) => AbrirDialogo(new FrmLogs());
+
+        private void FrmPrincipal_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.F1 && btnProposta.Enabled) { e.Handled = true; MnuProposta_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F2 && btnOrdemServico.Enabled) { e.Handled = true; MnuOrdemServico_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F3 && btnPedido.Enabled) { e.Handled = true; MnuPedido_Click(this, EventArgs.Empty); }
+        }
 
         private void MnuEtapaFutura_Click(object sender, EventArgs e)
         {
