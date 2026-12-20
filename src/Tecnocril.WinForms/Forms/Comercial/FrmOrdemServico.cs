@@ -8,6 +8,7 @@ using Tecnocril.Data.Repositories;
 using Tecnocril.Domain.Entities;
 using Tecnocril.Services.Security;
 using Tecnocril.Services.Validation;
+using Tecnocril.WinForms.Reports;
 using Tecnocril.WinForms.UI;
 
 namespace Tecnocril.WinForms.Forms.Comercial
@@ -532,8 +533,12 @@ namespace Tecnocril.WinForms.Forms.Comercial
 
         private void BtnImprimir_Click(object sender, EventArgs e)
         {
-            string unid = rbM2.Checked ? "m²" : "M. Linear";
-            MessageBox.Show($"Impressão RDLC da Ordem de Serviço Cód. {_atual?.Codigo} (Prop. {_atual?.PropN}, unidade {unid}) será ligada na etapa de Relatórios RDLC.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (_atual == null || _atual.Codigo <= 0)
+            {
+                MessageBox.Show("Selecione uma Ordem de Serviço para imprimir.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            RelatorioComercialHelper.AbrirOrdemServico(this, _atual, _itensAtuais, rbM2.Checked);
         }
 
         private void FrmOrdemServico_KeyDown(object sender, KeyEventArgs e)

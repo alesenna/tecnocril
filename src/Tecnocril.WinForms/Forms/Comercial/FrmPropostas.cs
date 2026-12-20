@@ -10,6 +10,7 @@ using Tecnocril.Data.Repositories;
 using Tecnocril.Domain.Entities;
 using Tecnocril.Services.Security;
 using Tecnocril.Services.Validation;
+using Tecnocril.WinForms.Reports;
 using Tecnocril.WinForms.UI;
 
 namespace Tecnocril.WinForms.Forms.Comercial
@@ -934,8 +935,52 @@ namespace Tecnocril.WinForms.Forms.Comercial
 
         private void BtnImprimir_Click(object sender, EventArgs e)
         {
-            string pag = rbPag1.Checked ? "Página 1" : rbPag2.Checked ? "Página 2" : "Página 3";
-            MessageBox.Show($"Impressão RDLC da Proposta Nº {_atual?.PropN} ({pag}) será ligada na etapa de Relatórios RDLC.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (_atual == null || _atual.Codigo <= 0)
+            {
+                MessageBox.Show("Selecione ou salve uma proposta antes de imprimir.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (rbPag1.Checked)
+            {
+                string condAlt = chkFormNovo.Checked ? txtCfgItem4.Text : null;
+                RelatorioComercialHelper.AbrirPropostaPagina1(this, _atual, _itensAtuais, txtTratamento.Text, chkSairPercMatMo.Checked, condAlt);
+            }
+            else if (rbPag2.Checked)
+            {
+                RelatorioComercialHelper.AbrirPropostaPagina2(this, _atual, _itensAtuais, chkSairProd2Via.Checked);
+            }
+            else
+            {
+                RelatorioComercialHelper.AbrirPropostaPagina3(this, _atual);
+            }
+        }
+
+        private void BtnImprimirFotos_Click(object sender, EventArgs e)
+        {
+            if (_atual == null || _atual.Codigo <= 0)
+            {
+                MessageBox.Show("Selecione uma proposta para imprimir o Adendo de Fotos.", "Fotos Técnicas", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (_fotosAtuais.Count == 0)
+            {
+                MessageBox.Show("Esta proposta não possui fotos anexadas.", "Fotos Técnicas", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            RelatorioComercialHelper.AbrirPropostaFotos(this, _atual, _fotosAtuais);
+        }
+
+        private void BtnRelatorioLista_Click(object sender, EventArgs e)
+        {
+            if (_lista.Count == 0)
+            {
+                MessageBox.Show("Nenhuma proposta na listagem atual para imprimir.", "Relatório", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            string status = rbFiltroAprovadas.Checked ? "Aprovadas" : rbFiltroNaoAprovadas.Checked ? "Não Aprovadas" : "Todas";
+            string filtro = $"Situação: {status} | Exibidos: {_lista.Count} registro(s) | Emissão: {DateTime.Now:dd/MM/yyyy HH:mm}";
+            RelatorioComercialHelper.AbrirPropostaListagem(this, _lista, filtro);
         }
 
         private void BtnSair_Click(object sender, EventArgs e) => Close();

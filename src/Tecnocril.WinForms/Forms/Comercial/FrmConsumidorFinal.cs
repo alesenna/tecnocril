@@ -8,6 +8,7 @@ using Tecnocril.Data.Repositories;
 using Tecnocril.Domain.Entities;
 using Tecnocril.Services.Security;
 using Tecnocril.Services.Validation;
+using Tecnocril.WinForms.Reports;
 using Tecnocril.WinForms.UI;
 
 namespace Tecnocril.WinForms.Forms.Comercial
@@ -660,20 +661,47 @@ namespace Tecnocril.WinForms.Forms.Comercial
         private void DgvPesquisa_KeyDown(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; AbrirDaPesquisaAsync(); } }
 
         private void BtnImprimirPedido_Click(object sender, EventArgs e)
-            => MessageBox.Show($"Impressão RDLC do Pedido Consumidor Final Nº {_atual?.PedidoN} será ligada na etapa de Relatórios RDLC.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        {
+            if (_atual == null || _atual.Codigo <= 0)
+            {
+                MessageBox.Show("Selecione ou salve um Pedido Consumidor Final para imprimir.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            RelatorioComercialHelper.AbrirPedidoConsumidorFinal(this, _atual, _itensAtuais, txtIcmsPct.Text, txtValorIcms.Text);
+        }
 
         private void BtnImprimirDuplicata_Click(object sender, EventArgs e)
         {
+            if (_atual == null || _atual.Codigo <= 0)
+            {
+                MessageBox.Show("Selecione um pedido.", "Duplicata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (_duplicatasAtuais.Count == 0)
             {
                 MessageBox.Show("Você ainda não gerou as duplicatas para este pedido.", "Duplicata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            MessageBox.Show($"Impressão RDLC da Duplicata ({_duplicatasAtuais.Count} parcela(s)) será ligada na etapa de Relatórios RDLC.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            RelatorioComercialHelper.AbrirDuplicatasConsumidorFinal(
+                this,
+                _atual,
+                _duplicatasAtuais,
+                chkVencLivre.Checked,
+                txtVencimentoLivre.Text,
+                txtPracaPgto.Text,
+                chkImpLocalDup.Checked,
+                chkImpObsDup.Checked);
         }
 
         private void BtnImprimirRecibo_Click(object sender, EventArgs e)
-            => MessageBox.Show("Impressão RDLC do Recibo será ligada na etapa de Relatórios RDLC.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        {
+            if (_atual == null || _atual.Codigo <= 0)
+            {
+                MessageBox.Show("Selecione um pedido para imprimir o recibo.", "Recibo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            RelatorioComercialHelper.AbrirReciboConsumidorFinal(this, _atual, _itensAtuais);
+        }
 
         private void FrmConsumidorFinal_KeyDown(object sender, KeyEventArgs e)
         {

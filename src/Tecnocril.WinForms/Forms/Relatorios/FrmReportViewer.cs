@@ -18,10 +18,19 @@ namespace Tecnocril.WinForms.Forms.Relatorios
             string dataSetName,
             object dataSource,
             IEnumerable<ReportParameter> parameters = null)
+            : this(titulo, embeddedResourceName, new[] { new ReportDataSource(dataSetName, dataSource) }, parameters)
+        {
+        }
+
+        public FrmReportViewer(
+            string titulo,
+            string embeddedResourceName,
+            IEnumerable<ReportDataSource> dataSources,
+            IEnumerable<ReportParameter> parameters = null)
         {
             Text = titulo;
-            Width = 1020;
-            Height = 700;
+            Width = 1080;
+            Height = 760;
             StartPosition = FormStartPosition.CenterParent;
             WindowState = FormWindowState.Maximized;
 
@@ -33,7 +42,11 @@ namespace Tecnocril.WinForms.Forms.Relatorios
 
             _viewer.LocalReport.ReportEmbeddedResource = embeddedResourceName;
             _viewer.LocalReport.DataSources.Clear();
-            _viewer.LocalReport.DataSources.Add(new ReportDataSource(dataSetName, dataSource));
+            if (dataSources != null)
+            {
+                foreach (var ds in dataSources)
+                    _viewer.LocalReport.DataSources.Add(ds);
+            }
 
             if (parameters != null)
                 _viewer.LocalReport.SetParameters(parameters);
@@ -43,6 +56,8 @@ namespace Tecnocril.WinForms.Forms.Relatorios
             {
                 try
                 {
+                    _viewer.SetDisplayMode(DisplayMode.PrintLayout);
+                    _viewer.ZoomMode = ZoomMode.PageWidth;
                     _viewer.RefreshReport();
                 }
                 catch (Exception ex)

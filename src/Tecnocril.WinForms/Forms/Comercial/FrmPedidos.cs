@@ -8,6 +8,7 @@ using Tecnocril.Data.Repositories;
 using Tecnocril.Domain.Entities;
 using Tecnocril.Services.Security;
 using Tecnocril.Services.Validation;
+using Tecnocril.WinForms.Reports;
 using Tecnocril.WinForms.UI;
 
 namespace Tecnocril.WinForms.Forms.Comercial
@@ -406,9 +407,19 @@ namespace Tecnocril.WinForms.Forms.Comercial
 
         private void BtnImprimir_Click(object sender, EventArgs e)
         {
-            string tipo = rbPedCliente.Checked ? "Pedido Cliente" : "Pedido C. Próprio (70%)";
-            string dest = rbObra.Checked ? "Obra" : "Venda Mercantil";
-            MessageBox.Show($"Impressão RDLC do Pedido Nº {_atual?.PedidoN} ({tipo} / {dest}) será ligada na etapa de Relatórios RDLC.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (_atual == null || _atual.Codigo <= 0)
+            {
+                MessageBox.Show("Selecione um Pedido para imprimir.", "Impressão", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            RelatorioComercialHelper.AbrirPedidoEmissao(
+                this,
+                _atual,
+                _itensAtuais,
+                rbPedConsumoProprio.Checked,
+                rbVendaMercantil.Checked,
+                txtIcmsPct.Text,
+                txtValorIcms.Text);
         }
 
         private void FrmPedidos_KeyDown(object sender, KeyEventArgs e)

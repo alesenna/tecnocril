@@ -40,7 +40,7 @@ namespace Tecnocril.WinForms.Forms.Comercial
         private TextBox txtOutrosPed;
 
         // Sub-aba 4: Fotos
-        private Button btnIncluirFoto, btnSalvarFoto, btnExcluirFoto;
+        private Button btnIncluirFoto, btnSalvarFoto, btnExcluirFoto, btnImprimirFotos;
         private PictureBox picFoto;
         private TextBox txtFotoObs;
         private DataGridView dgvFotos;
@@ -53,7 +53,7 @@ namespace Tecnocril.WinForms.Forms.Comercial
         private DateTimePicker dtpFiltroDe, dtpFiltroAte;
         private RadioButton rbFiltroTodas, rbFiltroAprovadas, rbFiltroNaoAprovadas;
         private CheckBox chkIncluirArquivo;
-        private Button btnPesquisar, btnLimparFiltro;
+        private Button btnPesquisar, btnLimparFiltro, btnRelatorioLista;
         private Label lblTotalPesquisa;
         private DataGridView dgvPesquisa;
 
@@ -239,6 +239,8 @@ namespace Tecnocril.WinForms.Forms.Comercial
             this.btnSalvarFoto.Click += new System.EventHandler(this.BtnSalvarFoto_Click);
             this.btnExcluirFoto = new Button { Text = "Excluir Foto", Location = new Point(14, 82), Size = new Size(120, 28) };
             this.btnExcluirFoto.Click += new System.EventHandler(this.BtnExcluirFoto_Click);
+            this.btnImprimirFotos = new Button { Text = "Imprimir Fotos", Location = new Point(14, 122), Size = new Size(120, 30), Font = new Font("Segoe UI", 8.5F, FontStyle.Bold) };
+            this.btnImprimirFotos.Click += new System.EventHandler(this.BtnImprimirFotos_Click);
             this.picFoto = new PictureBox { Location = new Point(146, 14), Size = new Size(888, 250), BorderStyle = BorderStyle.FixedSingle, SizeMode = PictureBoxSizeMode.Zoom };
             this.txtFotoObs = new TextBox { Location = new Point(146, 272), Size = new Size(888, 22), MaxLength = 255 };
             this.dgvFotos = new DataGridView
@@ -256,7 +258,7 @@ namespace Tecnocril.WinForms.Forms.Comercial
             this.dgvFotos.SelectionChanged += new System.EventHandler(this.DgvFotos_SelectionChanged);
             this.tabFotos.Controls.AddRange(new Control[]
             {
-                this.btnIncluirFoto, this.btnSalvarFoto, this.btnExcluirFoto, this.picFoto,
+                this.btnIncluirFoto, this.btnSalvarFoto, this.btnExcluirFoto, this.btnImprimirFotos, this.picFoto,
                 new Label { Text = "Legenda:", AutoSize = true, Location = new Point(84, 275) }, this.txtFotoObs, this.dgvFotos
             });
 
@@ -299,8 +301,10 @@ namespace Tecnocril.WinForms.Forms.Comercial
             this.txtPesqRazao.KeyDown += new KeyEventHandler(this.FiltroPesq_KeyDown);
             this.btnPesquisar = new Button { Text = "Pesquisar", Location = new Point(736, 26), Size = new Size(100, 26) };
             this.btnPesquisar.Click += new System.EventHandler(this.BtnPesquisar_Click);
-            this.btnLimparFiltro = new Button { Text = "Tirar Filtro", Location = new Point(844, 26), Size = new Size(100, 26) };
+            this.btnLimparFiltro = new Button { Text = "Tirar Filtro", Location = new Point(844, 26), Size = new Size(96, 26) };
             this.btnLimparFiltro.Click += new System.EventHandler(this.BtnLimparFiltro_Click);
+            this.btnRelatorioLista = new Button { Text = "Imprimir Lista", Location = new Point(948, 26), Size = new Size(116, 26), Font = new Font("Segoe UI", 8.5F, FontStyle.Bold) };
+            this.btnRelatorioLista.Click += new System.EventHandler(this.BtnRelatorioLista_Click);
 
             this.dtpFiltroDe = new DateTimePicker { Location = new Point(40, 62), Size = new Size(110, 22), Format = DateTimePickerFormat.Short, ShowCheckBox = true, Checked = false };
             this.dtpFiltroAte = new DateTimePicker { Location = new Point(188, 62), Size = new Size(110, 22), Format = DateTimePickerFormat.Short, ShowCheckBox = true, Checked = false };
@@ -335,7 +339,7 @@ namespace Tecnocril.WinForms.Forms.Comercial
                 new Label { Text = "Nº da Proposta:", AutoSize = true, Location = new Point(14, 12) }, this.txtPesqPropN,
                 new Label { Text = "Endereço da Obra:", AutoSize = true, Location = new Point(156, 12) }, this.txtPesqObra,
                 new Label { Text = "Razão Social:", AutoSize = true, Location = new Point(434, 12) }, this.txtPesqRazao,
-                this.btnPesquisar, this.btnLimparFiltro,
+                this.btnPesquisar, this.btnLimparFiltro, this.btnRelatorioLista,
                 new Label { Text = "De:", AutoSize = true, Location = new Point(14, 65) }, this.dtpFiltroDe,
                 new Label { Text = "Até:", AutoSize = true, Location = new Point(158, 65) }, this.dtpFiltroAte,
                 this.rbFiltroTodas, this.rbFiltroAprovadas, this.rbFiltroNaoAprovadas, this.chkIncluirArquivo,

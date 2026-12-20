@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="TecnocrilDS">
+      <ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local Connection */</ConnectString></ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DuplicatasDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="Logo"><DataField>Logo</DataField><rd:TypeName>System.Byte[]</rd:TypeName></Field>
+        <Field Name="DataEmissao"><DataField>DataEmissao</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="FaturaNumero"><DataField>FaturaNumero</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Valor"><DataField>Valor</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="DupNumero"><DataField>DupNumero</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="VencimentoTexto"><DataField>VencimentoTexto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="RazaoSocial"><DataField>RazaoSocial</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Endereco"><DataField>Endereco</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Cep"><DataField>Cep</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="PracaPagamento"><DataField>PracaPagamento</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Cgc"><DataField>Cgc</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Insc"><DataField>Insc</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="ValorExtenso"><DataField>ValorExtenso</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="LocalBanco"><DataField>LocalBanco</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Obs"><DataField>Obs</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportParameters>
+    <ReportParameter Name="RodapeEmpresa"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>RodapeEmpresa</Prompt></ReportParameter>
+  </ReportParameters>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="TablixDups">
+            <TablixBody>
+              <TablixColumns><TablixColumn><Width>18.8cm</Width></TablixColumn></TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>12.8cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Rectangle Name="RectDup">
+                          <ReportItems>
+                            <Image Name="ImgLogoDup">
+                              <Source>Database</Source>
+                              <Value>=Fields!Logo.Value</Value>
+                              <MIMEType>image/jpeg</MIMEType>
+                              <Sizing>FitProportional</Sizing>
+                              <Top>0.25cm</Top><Left>0.3cm</Left><Height>1.5cm</Height><Width>3.6cm</Width>
+                            </Image>
+                            <Textbox Name="TxtEmpDup">
+                              <Top>0.25cm</Top><Left>4.1cm</Left><Height>1.55cm</Height><Width>9.4cm</Width>
+                              <Paragraphs>
+                                <Paragraph><TextRuns><TextRun><Value>TECNOCRIL INDÚSTRIA E COMÉRCIO LTDA.</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><TextRuns><TextRun><Value>R. Pouso Alegre, 1884 - Horto - BH/MG - CEP: 31015-030</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><TextRuns><TextRun><Value>CNPJ: 41.753.559/0001-70   |   Inscr. Est.: 062.783.678.0014</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                              </Paragraphs>
+                            </Textbox>
+                            <Textbox Name="TxtDupTit">
+                              <Top>0.25cm</Top><Left>13.7cm</Left><Height>1.5cm</Height><Width>4.8cm</Width>
+                              <Paragraphs>
+                                <Paragraph><TextRuns><TextRun><Value>DUPLICATA MERCANTIL</Value><Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph>
+                                <Paragraph><SpaceBefore>4pt</SpaceBefore><TextRuns><TextRun><Value>="Data Emissão: " &amp; Fields!DataEmissao.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph>
+                              </Paragraphs>
+                              <Style><Border><Style>Solid</Style></Border><PaddingTop>3pt</PaddingTop></Style>
+                            </Textbox>
+
+                            <!-- Quadro Fatura / Valor / Nº Ordem / Vencimento -->
+                            <Rectangle Name="RectValoresDup">
+                              <Top>2.05cm</Top><Left>0.3cm</Left><Height>1.45cm</Height><Width>18.2cm</Width>
+                              <ReportItems>
+                                <Textbox Name="DV1"><Top>0cm</Top><Left>0cm</Left><Height>1.4cm</Height><Width>4.0cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>FATURA / PEDIDO Nº</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph><Paragraph><SpaceBefore>4pt</SpaceBefore><TextRuns><TextRun><Value>=Fields!FaturaNumero.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><RightBorder><Style>Solid</Style></RightBorder><PaddingTop>2pt</PaddingTop></Style></Textbox>
+                                <Textbox Name="DV2"><Top>0cm</Top><Left>4.0cm</Left><Height>1.4cm</Height><Width>4.8cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>VALOR (R$)</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph><Paragraph><SpaceBefore>4pt</SpaceBefore><TextRuns><TextRun><Value>=Fields!Valor.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize><FontWeight>Bold</FontWeight><Format>'R$ '#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><RightBorder><Style>Solid</Style></RightBorder><PaddingTop>2pt</PaddingTop></Style></Textbox>
+                                <Textbox Name="DV3"><Top>0cm</Top><Left>8.8cm</Left><Height>1.4cm</Height><Width>4.4cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>DUPLICATA Nº ORDEM</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph><Paragraph><SpaceBefore>4pt</SpaceBefore><TextRuns><TextRun><Value>=Fields!DupNumero.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><RightBorder><Style>Solid</Style></RightBorder><PaddingTop>2pt</PaddingTop></Style></Textbox>
+                                <Textbox Name="DV4"><Top>0cm</Top><Left>13.2cm</Left><Height>1.4cm</Height><Width>4.95cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>VENCIMENTO</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph><Paragraph><SpaceBefore>4pt</SpaceBefore><TextRuns><TextRun><Value>=Fields!VencimentoTexto.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><PaddingTop>2pt</PaddingTop></Style></Textbox>
+                              </ReportItems>
+                              <Style><Border><Style>Solid</Style><Width>1.25pt</Width></Border></Style>
+                            </Rectangle>
+
+                            <!-- Lateral esquerda: Banco/Local e Obs -->
+                            <Textbox Name="TxtLatDup">
+                              <CanGrow>true</CanGrow>
+                              <Top>3.75cm</Top><Left>0.3cm</Left><Height>6.2cm</Height><Width>3.6cm</Width>
+                              <Paragraphs>
+                                <Paragraph><TextRuns><TextRun><Value>=IIf(Len(Trim(Fields!LocalBanco.Value)) &gt; 0, "LOCAL / BANCO:" &amp; vbCrLf &amp; Fields!LocalBanco.Value &amp; vbCrLf &amp; vbCrLf, "")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><TextRuns><TextRun><Value>=IIf(Len(Trim(Fields!Obs.Value)) &gt; 0, "OBS.:" &amp; vbCrLf &amp; Fields!Obs.Value, "")</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                              </Paragraphs>
+                              <Style><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft><PaddingTop>3pt</PaddingTop></Style>
+                            </Textbox>
+
+                            <!-- Dados do Sacado e Extenso -->
+                            <Textbox Name="TxtSacado">
+                              <CanGrow>true</CanGrow>
+                              <Top>3.75cm</Top><Left>4.1cm</Left><Height>4.6cm</Height><Width>14.4cm</Width>
+                              <Paragraphs>
+                                <Paragraph><TextRuns><TextRun><Value>NOME DO SACADO: </Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun><TextRun><Value>=Fields!RazaoSocial.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><SpaceBefore>3pt</SpaceBefore><TextRuns><TextRun><Value>ENDEREÇO: </Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun><TextRun><Value>=Fields!Endereco.Value &amp; "   -   CEP: " &amp; Fields!Cep.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><SpaceBefore>3pt</SpaceBefore><TextRuns><TextRun><Value>PRAÇA DE PAGAMENTO: </Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun><TextRun><Value>=Fields!PracaPagamento.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><SpaceBefore>3pt</SpaceBefore><TextRuns><TextRun><Value>CPF/CNPJ: </Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun><TextRun><Value>=Fields!Cgc.Value &amp; "        INSC. EST.: " &amp; Fields!Insc.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><SpaceBefore>6pt</SpaceBefore><TextRuns><TextRun><Value>VALOR POR EXTENSO: </Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun><TextRun><Value>=Fields!ValorExtenso.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+                              </Paragraphs>
+                              <Style><Border><Style>Solid</Style></Border><PaddingLeft>4pt</PaddingLeft><PaddingTop>4pt</PaddingTop></Style>
+                            </Textbox>
+
+                            <!-- Aceite do Sacado -->
+                            <Textbox Name="TxtAceiteDup">
+                              <Top>8.55cm</Top><Left>4.1cm</Left><Height>2.4cm</Height><Width>14.4cm</Width>
+                              <Paragraphs>
+                                <Paragraph><TextRuns><TextRun><Value>Reconheço(emos) a exatidão desta DUPLICATA DE VENDA MERCANTIL na importância acima, que pagarei(emos) à TECNOCRIL INDÚSTRIA E COMÉRCIO LTDA., ou à sua ordem na praça e vencimento indicados.</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><SpaceBefore>14pt</SpaceBefore><TextRuns><TextRun><Value>Em ____/____/________               ________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                                <Paragraph><TextRuns><TextRun><Value>        Data do Aceite                                                        Assinatura do Sacado</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+                              </Paragraphs>
+                              <Style><Border><Style>Solid</Style></Border><PaddingLeft>4pt</PaddingLeft><PaddingTop>3pt</PaddingTop></Style>
+                            </Textbox>
+                            <Line Name="LineCutDup"><Top>12.2cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.8cm</Width><Style><Border><Style>Dashed</Style><Color>#888888</Color></Border></Style></Line>
+                          </ReportItems>
+                          <Style><Border><Style>Solid</Style><Width>1.5pt</Width></Border></Style>
+                        </Rectangle>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember /></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy><TablixMembers><TablixMember><Group Name="Details" /></TablixMember></TablixMembers></TablixRowHierarchy>
+            <DataSetName>DuplicatasDS</DataSetName>
+            <Top>0.2cm</Top><Left>0.1cm</Left><Height>12.8cm</Height><Width>18.8cm</Width>
+          </Tablix>
+        </ReportItems>
+        <Height>13.2cm</Height>
+      </Body>
+      <Width>19.0cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <LeftMargin>1.0cm</LeftMargin>
+        <RightMargin>1.0cm</RightMargin>
+        <TopMargin>1.0cm</TopMargin>
+        <BottomMargin>1.0cm</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>

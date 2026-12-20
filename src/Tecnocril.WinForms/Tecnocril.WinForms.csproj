@@ -21,4 +21,17 @@
     <ProjectReference Include="..\Tecnocril.Data\Tecnocril.Data.csproj" />
     <ProjectReference Include="..\Tecnocril.Services\Tecnocril.Services.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\PropostaPagina1.rdlc" />
+    <EmbeddedResource Include="Reports\PropostaPagina2.rdlc" />
+    <EmbeddedResource Include="Reports\PropostaPagina3.rdlc" />
+    <EmbeddedResource Include="Reports\PropostaFotos.rdlc" />
+    <EmbeddedResource Include="Reports\PropostaListagem.rdlc" />
+    <EmbeddedResource Include="Reports\OrdemServico.rdlc" />
+    <EmbeddedResource Include="Reports\PedidoEmissao.rdlc" />
+    <EmbeddedResource Include="Reports\PedidoConsumidorFinal.rdlc" />
+    <EmbeddedResource Include="Reports\DuplicataConsumidorFinal.rdlc" />
+    <EmbeddedResource Include="Reports\ReciboConsumidorFinal.rdlc" />
+    <EmbeddedResource Include="Resources\logo_tecnocril.jpg" />
+  </ItemGroup>
 </Project>
