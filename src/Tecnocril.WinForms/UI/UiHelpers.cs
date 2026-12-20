@@ -15,7 +15,10 @@ namespace Tecnocril.WinForms.UI
     {
         public static void BindSortableGrid<T>(DataGridView dgv, IEnumerable<T> items)
         {
-            dgv.AutoGenerateColumns = false;
+            // Se o grid ainda não possui colunas definidas no Designer, gera automaticamente na primeira carga
+            // e preserva as colunas/formatações nas recargas seguintes.
+            bool autoGerar = dgv.Columns.Count == 0;
+            dgv.AutoGenerateColumns = autoGerar;
             dgv.DataSource = null;
             dgv.DataSource = new SortableBindingList<T>(items ?? Array.Empty<T>());
             foreach (DataGridViewColumn col in dgv.Columns)
