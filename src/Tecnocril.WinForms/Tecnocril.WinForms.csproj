@@ -40,6 +40,16 @@
     <EmbeddedResource Include="Reports\TransferenciaBranco.rdlc" />
     <EmbeddedResource Include="Reports\ResumoTransferenciasObra.rdlc" />
     <EmbeddedResource Include="Reports\RelacaoPedidosPrevistos.rdlc" />
+    <EmbeddedResource Include="Reports\PosicaoEstoqueMP.rdlc" />
+    <EmbeddedResource Include="Reports\PosicaoEstoqueProdAcabado.rdlc" />
+    <EmbeddedResource Include="Reports\OrdemFabricacao.rdlc" />
+    <EmbeddedResource Include="Reports\PosicaoEstoqueFerramentas.rdlc" />
+    <EmbeddedResource Include="Reports\TermoCompromissoFerramenta.rdlc" />
+    <EmbeddedResource Include="Reports\TermoIndividualFerramenta.rdlc" />
+    <EmbeddedResource Include="Reports\RelatorioOperarioFerramentas.rdlc" />
+    <EmbeddedResource Include="Reports\FerramentasEmObra.rdlc" />
+    <EmbeddedResource Include="Reports\FerramentasPorFuncionario.rdlc" />
+    <EmbeddedResource Include="Reports\FerramentasTotalizadorFunc.rdlc" />
     <EmbeddedResource Include="Resources\logo_tecnocril.jpg" />
   </ItemGroup>
 </Project>

@@ -5,6 +5,8 @@ using Tecnocril.Domain.Enums;
 using Tecnocril.Services.Security;
 using Tecnocril.WinForms.Forms.Cadastros;
 using Tecnocril.WinForms.Forms.Comercial;
+using Tecnocril.WinForms.Forms.Ferramentas;
+using Tecnocril.WinForms.Forms.Industria;
 using Tecnocril.WinForms.Forms.Obras;
 using Tecnocril.WinForms.Forms.Sistema;
 
@@ -55,6 +57,7 @@ namespace Tecnocril.WinForms.Forms
             mnuPerfis.Enabled = podeUtil;
             mnuLogs.Enabled = podeUtil;
 
+            // Cadastros Base
             btnClientes.Enabled = podeCad;
             btnFornecedores.Enabled = podeCad;
             btnVendedores.Enabled = podeCad;
@@ -65,11 +68,13 @@ namespace Tecnocril.WinForms.Forms
             btnCargosSetores.Enabled = podeCad;
             btnGuiaCep.Enabled = podeCad;
 
+            // Comercial
             btnProposta.Enabled = podeProp;
             btnOrdemServico.Enabled = podeProp;
             btnPedido.Enabled = podeProp;
             btnConsumidorFinal.Enabled = podeProp;
 
+            // Consumo de Obra
             btnCadMedicao.Enabled = podeCons;
             btnMedicoesObra.Enabled = podeCons;
             btnMaoObraTerceirizada.Enabled = podeCons;
@@ -84,6 +89,42 @@ namespace Tecnocril.WinForms.Forms
             mnuFichaObra.Enabled = podeCons;
             mnuTransferenciasObra.Enabled = podeCons;
 
+            // Formulação (Etapa 5)
+            btnOrdemFabricacao.Enabled = podeForm;
+            btnFormulacaoProduto.Enabled = podeForm;
+            mnuOrdemFabricacao.Enabled = podeForm;
+            mnuFormulacaoProduto.Enabled = podeForm;
+
+            // Estoque e Ferramentas (Etapa 5)
+            btnPosicaoEstoque.Enabled = podeEst;
+            btnCadMateriaPrima.Enabled = podeEst;
+            btnEntradaSaidaMp.Enabled = podeEst;
+            btnDocTransferencia.Enabled = podeEst || podeCons;
+            btnPosicaoFerramentas.Enabled = podeEst;
+            btnCadFerramentas.Enabled = podeEst;
+            btnCompraFerramenta.Enabled = podeEst;
+            btnFerramentaFunc.Enabled = podeEst;
+            btnFerramentasObra.Enabled = podeEst;
+            btnRetornoFerramenta.Enabled = podeEst;
+            btnPerdaFerramentas.Enabled = podeEst;
+            btnConferirPedido.Enabled = podeEst;
+            btnEstCadCor.Enabled = podeEst || podeCad;
+            btnEstCadFornecedor.Enabled = podeEst || podeCad;
+
+            mnuPosicaoEstoque.Enabled = podeEst;
+            mnuCadMateriaPrima.Enabled = podeEst;
+            mnuEntradaSaidaMp.Enabled = podeEst;
+            mnuDocTransferencia.Enabled = podeEst || podeCons;
+            mnuPosicaoFerramentas.Enabled = podeEst;
+            mnuCadFerramentas.Enabled = podeEst;
+            mnuCompraFerramenta.Enabled = podeEst;
+            mnuFerramentaFunc.Enabled = podeEst;
+            mnuFerramentasObra.Enabled = podeEst;
+            mnuRetornoFerramenta.Enabled = podeEst;
+            mnuPerdaFerramentas.Enabled = podeEst;
+            mnuConferirPedido.Enabled = podeEst;
+
+            // Utilitários
             btnUsuarios.Enabled = podeUtil;
             btnPerfis.Enabled = podeUtil;
             btnLogs.Enabled = podeUtil;
@@ -105,6 +146,7 @@ namespace Tecnocril.WinForms.Forms
                 frm.ShowDialog(this);
         }
 
+        // Cadastros
         private void MnuClientes_Click(object sender, EventArgs e) => AbrirDialogo(new FrmClientes());
         private void MnuFornecedores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFornecedores());
         private void MnuVendedores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmVendedores());
@@ -114,16 +156,37 @@ namespace Tecnocril.WinForms.Forms
         private void MnuFuncionarios_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFuncionarios());
         private void MnuCargosSetores_Click(object sender, EventArgs e) => AbrirDialogo(new FrmCargosSetores());
         private void MnuGuiaCep_Click(object sender, EventArgs e) => AbrirDialogo(new FrmGuiaCep());
+
+        // Comercial
         private void MnuProposta_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPropostas());
         private void MnuOrdemServico_Click(object sender, EventArgs e) => AbrirDialogo(new FrmOrdemServico());
         private void MnuPedido_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPedidos());
         private void MnuConsumidorFinal_Click(object sender, EventArgs e) => AbrirDialogo(new FrmConsumidorFinal());
+
+        // Consumo de Obra
         private void MnuCadMedicao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMedicoes());
         private void MnuMedicoesObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMedicoesObra());
         private void MnuMaoObraTerceirizada_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMaoObraTerceirizada());
         private void MnuFaturarMedicao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFaturamento());
         private void MnuFichaObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFichaObra());
         private void MnuTransferenciasObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmTransferenciasObra());
+
+        // Formulação e Estoque (Etapa 5)
+        private void MnuOrdemFabricacao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmOrdemFabricacao());
+        private void MnuFormulacaoProduto_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFormulacao());
+        private void MnuPosicaoEstoque_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPosicaoEstoque());
+        private void MnuCadMateriaPrima_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMateriasPrimas());
+        private void MnuEntradaSaidaMp_Click(object sender, EventArgs e) => AbrirDialogo(new FrmEntradaMateriaPrima());
+        private void MnuConferirPedido_Click(object sender, EventArgs e) => AbrirDialogo(new FrmConferirPedido());
+        private void MnuPosicaoFerramentas_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPosicaoFerramentas());
+        private void MnuCadFerramentas_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFerramentas());
+        private void MnuCompraFerramenta_Click(object sender, EventArgs e) => AbrirDialogo(new FrmCompraFerramenta());
+        private void MnuFerramentaFunc_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFerramentaFunc());
+        private void MnuFerramentasObra_Click(object sender, EventArgs e) => AbrirDialogo(new FrmFerramentasObra());
+        private void MnuRetornoFerramenta_Click(object sender, EventArgs e) => AbrirDialogo(new FrmRetornoFerramenta());
+        private void MnuPerdaFerramentas_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPerdaFerramenta());
+
+        // Sistema
         private void MnuUsuarios_Click(object sender, EventArgs e) => AbrirDialogo(new FrmUsuarios());
         private void MnuPerfis_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPerfis());
         private void MnuLogs_Click(object sender, EventArgs e) => AbrirDialogo(new FrmLogs());
@@ -133,11 +196,12 @@ namespace Tecnocril.WinForms.Forms
             if (e.KeyCode == Keys.F1 && btnProposta.Enabled) { e.Handled = true; MnuProposta_Click(this, EventArgs.Empty); }
             else if (e.KeyCode == Keys.F2 && btnOrdemServico.Enabled) { e.Handled = true; MnuOrdemServico_Click(this, EventArgs.Empty); }
             else if (e.KeyCode == Keys.F3 && btnPedido.Enabled) { e.Handled = true; MnuPedido_Click(this, EventArgs.Empty); }
+            else if (e.KeyCode == Keys.F4 && btnDocTransferencia.Enabled) { e.Handled = true; MnuTransferenciasObra_Click(this, EventArgs.Empty); }
         }
 
         private void MnuEtapaFutura_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Módulo planejado para as próximas etapas da migração (Etapas 5 a 7).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Módulo planejado para as próximas etapas da migração (Etapas 6 e 7).", "Tecnocril ERP", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void MnuTrocarUsuario_Click(object sender, EventArgs e)

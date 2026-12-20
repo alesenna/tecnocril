@@ -109,5 +109,8 @@ SELECT LAST_INSERT_ID();";
             }
             catch { }
         }
+
+        public Task RegistrarAuditAsync(string usuario, string acao, string entidade, string registroId, string detalhes) =>
+            GravarLogAsync(usuario, entidade, $"{acao}#{registroId}", detalhes);
     }
 }
