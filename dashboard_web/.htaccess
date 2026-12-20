@@ -1,0 +1,41 @@
+# ==============================================================================
+# Tecnocril Indústria e Comércio de Tintas — Dashboard Gerencial Online
+# Compatível com Hospedagem Compartilhada / Revenda KingHost (Apache + PHP 8.x)
+# Pronto para rodar na subpasta http://www.tecnocrilonline.com.br/dashboard/
+# ==============================================================================
+
+Options -Indexes
+
+# Cabeçalhos de segurança HTTP
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Bloqueia acesso direto a arquivos sensíveis, scripts SQL e documentação fonte
+<FilesMatch "(^config(\.example)?\.php$|\.sql$|\.md$|\.env$|\.log$|\.ini$|\.bak$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Força HTTPS em produção (descomente na KingHost após ativar o certificado SSL)
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# Impede acesso direto via HTTP à pasta interna /app e /docs
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^app(/|$) - [F,L,NC]
+    RewriteRule ^docs(/|$) - [F,L,NC]
+</IfModule>

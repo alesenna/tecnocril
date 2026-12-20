@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Documentação Executiva — Dashboard Gerencial Online | Tecnocril Tintas</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10.5mm 12mm 11mm 12mm;
+    }
+
+    :root {
+      --green-900: #1a3822;
+      --green-800: #254d30;
+      --green-700: #2f613c;
+      --green-600: #427d4a;
+      --green-100: #e9f3ea;
+      --green-50:  #f4f9f4;
+      --gold-600:  #b58214;
+      --gold-500:  #d9a223;
+      --gold-400:  #edb82b;
+      --gold-100:  #fdf6e3;
+      --bg-page:   #faf9f6;
+      --border:    #d7e0d8;
+      --ink-900:   #1b271f;
+      --ink-700:   #36463b;
+      --ink-500:   #5e6f63;
+      --danger-bg: #fef2f2;
+      --danger-tx: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.43;
+      color: var(--ink-700);
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Capa Superior */
+    .doc-cover {
+      background: linear-gradient(125deg, var(--green-900) 0%, var(--green-800) 68%, var(--green-700) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 22px;
+      border-bottom: 4px solid var(--gold-400);
+      margin-bottom: 13px;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .cover-logo-box {
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cover-logo-box img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .cover-meta {
+      text-align: right;
+      font-size: 8pt;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.35;
+    }
+
+    .cover-kicker {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(237, 184, 43, 0.18);
+      border: 1px solid rgba(237, 184, 43, 0.45);
+      color: var(--gold-400);
+      font-size: 7.4pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .doc-cover h1 {
+      margin: 0 0 6px 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 17.5pt;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .doc-cover p {
+      margin: 0;
+      font-size: 8.9pt;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 97%;
+    }
+
+    /* Faixa de 4 destaques */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    .hl-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--green-700);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .hl-card.gold { border-top-color: var(--gold-500); }
+
+    .hl-num {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--green-900);
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .hl-lbl {
+      font-size: 7.6pt;
+      color: var(--ink-500);
+      line-height: 1.3;
+    }
+
+    /* Títulos de Seção */
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 7px 0;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--border);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: var(--green-900);
+      color: var(--gold-400);
+      font-weight: 700;
+      font-size: 8.4pt;
+      flex-shrink: 0;
+    }
+
+    .sec-title h2 {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 11.6pt;
+      color: var(--green-900);
+    }
+
+    p { margin: 0 0 7px 0; }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      break-inside: avoid;
+    }
+
+    .box-sage {
+      background: var(--green-50);
+      border-color: #c9dccb;
+    }
+
+    .box-gold {
+      background: var(--gold-100);
+      border-color: #ecd69c;
+    }
+
+    .box h3 {
+      margin: 0 0 5px 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 9.6pt;
+      color: var(--green-900);
+    }
+
+    .box ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    .box li {
+      margin-bottom: 3px;
+      font-size: 8.5pt;
+    }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 9px;
+      font-size: 8.2pt;
+      break-inside: auto;
+    }
+
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: var(--green-900);
+      color: #ffffff;
+      text-align: left;
+      padding: 5.5px 8px;
+      font-weight: 600;
+      font-size: 7.8pt;
+      letter-spacing: 0.02em;
+    }
+
+    td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--bg-page);
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 7.6pt;
+      background: #eef3ee;
+      color: var(--green-900);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .doc-cover code,
+    th code {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--gold-400);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      font-size: 7pt;
+      font-weight: 700;
+    }
+    .pill-green  { background: var(--green-100); color: var(--green-800); }
+    .pill-gold   { background: var(--gold-100);  color: var(--gold-600); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger-tx); }
+
+    /* Diagrama de Arquitetura */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 9px;
+      break-inside: avoid;
+    }
+
+    .arch-node {
+      background: #ffffff;
+      border: 1.5px solid var(--green-700);
+      border-radius: 8px;
+      padding: 8px 9px;
+      text-align: center;
+    }
+    .arch-node.accent { border-color: var(--gold-500); background: var(--gold-100); }
+    .arch-node strong { display: block; color: var(--green-900); font-size: 8.4pt; margin-bottom: 2px; }
+    .arch-node span   { display: block; font-size: 7.4pt; color: var(--ink-500); }
+    .arch-arrow { font-size: 13pt; font-weight: 700; color: var(--gold-600); text-align: center; }
+
+    /* Swatches */
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 6px 0 8px;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 7.5pt;
+    }
+    .swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .callout {
+      background: var(--green-50);
+      border-left: 4px solid var(--gold-500);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 12px;
+      margin: 7px 0 9px;
+      font-size: 8.4pt;
+      break-inside: avoid;
+    }
+
+    .page-break { page-break-before: always; }
+
+    .doc-footer {
+      margin-top: 12px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: var(--ink-500);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       CAPA EXECUTIVA, TECNOLOGIA E ARQUITETURA KINGHOST
+       ====================================================================== -->
+  <header class="doc-cover">
+    <div class="cover-top">
+      <div class="cover-logo-box">
+        <img src="../assets/img/logotipo.png" alt="Tecnocril Indústria e Comércio de Tintas">
+      </div>
+      <div class="cover-meta">
+        <strong>DOCUMENTAÇÃO EXECUTIVA &amp; TÉCNICA</strong><br>
+        Dashboard Gerencial Online • Diretoria e Gerência Financeira<br>
+        Tecnocril Tintas • Versão 1.0
+      </div>
+    </div>
+    <span class="cover-kicker">Extensão Web do ERP C# Windows Forms (.NET 4.8 + MySQL 8.0)</span>
+    <h1>Especificação de Recursos, Indicadores e Arquitetura do Dashboard Online</h1>
+    <p>
+      Documento completo dos painéis gerenciais, indicadores financeiros, lucratividade de obras, controles de acesso,
+      layout responsivo (mobile-first no padrão visual Boa Vista) e guia de implantação na hospedagem de revenda KingHost
+      em subpasta do domínio <code>http://www.tecnocrilonline.com.br/dashboard</code>.
+    </p>
+  </header>
+
+  <section class="highlights-grid">
+    <div class="hl-card">
+      <div class="hl-num">6 Módulos</div>
+      <div class="hl-lbl">Executivo, Financeiro, Fluxo/Projeção, Obras/DRE, Operação e Auditoria</div>
+    </div>
+    <div class="hl-card gold">
+      <div class="hl-num">Login Único</div>
+      <div class="hl-lbl">Mesmos usuários (<code>sys_usuarios</code>), perfis e <code>PBKDF2-SHA256</code> do WinForms</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-num">Mobile-First</div>
+      <div class="hl-lbl">Responsivo para smartphones, tablets e desktops com barra inferior tátil</div>
+    </div>
+    <div class="hl-card gold">
+      <div class="hl-num">KingHost Ready</div>
+      <div class="hl-lbl">PHP 8.x + MySQL 8.0 <code>utf8mb4</code> pronto para subpasta <code>/dashboard</code></div>
+    </div>
+  </section>
+
+  <div class="sec-title">
+    <span class="sec-num">1</span>
+    <h2>Tecnologia e Compatibilidade com Revenda KingHost (Subpasta <code>/dashboard</code>)</h2>
+  </div>
+
+  <p>
+    Seguindo o mesmo padrão arquitetural validado no Dashboard Gerencial Boa Vista, o painel online da
+    <strong>Tecnocril Indústria e Comércio de Tintas</strong> foi construído em <strong>PHP 8.x (PDO nativo) + API REST JSON +
+    HTML5/CSS3/JS Vanilla + Chart.js 4</strong>, sem dependência de Composer, Node.js ou servidor dedicado, rodando nativamente
+    na hospedagem compartilhada de revenda <strong>KingHost</strong> dentro da subpasta <code>www/dashboard/</code>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:19%;">Camada</th>
+        <th style="width:28%;">Tecnologia Utilizada</th>
+        <th>Benefícios e Compatibilidade na KingHost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Back-End / API</strong></td>
+        <td><strong>PHP 8.1 / 8.2 / 8.3</strong> (autoload leve, sem Composer)</td>
+        <td>Suporte nativo da Revenda KingHost; basta subir via FTP/SFTP em <code>www/dashboard/</code> e configurar <code>config.php</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Banco de Dados</strong></td>
+        <td><strong>MySQL 8.0 (<code>utf8mb4</code>)</strong> via <strong>PDO</strong></td>
+        <td>Conecta diretamente ao mesmo schema normalizado de 84 tabelas do ERP WinForms (<code>BANCOS</code> + <code>Arquivo</code> unificados), 100% com Prepared Statements nativos e compatível com <code>ONLY_FULL_GROUP_BY</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Segurança &amp; Senhas</strong></td>
+        <td><strong>PBKDF2-HMAC-SHA256</strong> (<code>hash_pbkdf2</code>)</td>
+        <td>Compatibilidade bit-a-bit com <code>Tecnocril.Services.Security.PasswordHasher</code> (100.000 iterações), com upgrade transparente de senhas legadas do Paradox e proteção CSRF/força bruta.</td>
+      </tr>
+      <tr>
+        <td><strong>Front-End &amp; Gráficos</strong></td>
+        <td><strong>HTML5, CSS3 Responsivo, ES6 e Chart.js 4</strong></td>
+        <td>Leve em conexões móveis 4G/5G, gráficos interativos, 7 exportações CSV (UTF-8 BOM para Excel PT-BR) e impressão executiva em PDF.</td>
+      </tr>
+      <tr>
+        <td><strong>Subpasta &amp; Isolamento</strong></td>
+        <td><strong><code>.htaccess</code> + Caminhos Relativos</strong></td>
+        <td>Cookies de sessão restritos a <code>/dashboard/</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>) e bloqueio HTTP direto a <code>config.php</code>, <code>app/</code> e <code>docs/</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-title">
+    <span class="sec-num">2</span>
+    <h2>Arquitetura de Integração em Tempo Real (ERP WinForms × Dashboard Web)</h2>
+  </div>
+
+  <div class="arch-flow">
+    <div class="arch-node">
+      <strong>ERP Desktop (WinForms C#)</strong>
+      <span>Propostas, OS, Medições, Faturamento, Baixas, Caixa, Obras, Estoque e Folha</span>
+    </div>
+    <div class="arch-arrow">➜</div>
+    <div class="arch-node accent">
+      <strong>MySQL KingHost (<code>utf8mb4</code>)</strong>
+      <span><code>mysql.tecnocrilonline.com.br</code> — Base única de 84 tabelas (Produção + Arquivo)</span>
+    </div>
+    <div class="arch-arrow">➜</div>
+    <div class="arch-node">
+      <strong>Dashboard Web (<code>/dashboard/</code>)</strong>
+      <span>Diretoria e Gerência Financeira acessam de qualquer dispositivo com login único</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Atualização em Tempo Real:</strong> como o sistema C# Windows Forms já opera conectado ao banco MySQL na KingHost,
+    cada faturamento, baixa de duplicata, pagamento, lançamento de caixa, fechamento de obra, ordem de fabricação ou folha
+    calculada no escritório reflete <strong>instantaneamente</strong> no Dashboard Online. O cabeçalho exibe automaticamente
+    a data do último movimento identificado no banco (<em>"Base atualizada até DD/MM/AAAA"</em>).
+  </div>
+
+  <!-- SEÇÃO 3: LOGIN E PERMISSÕES -->
+  <div class="sec-title">
+    <span class="sec-num">3</span>
+    <h2>Tela Inicial de Login, Permissões (<code>sys_niveis</code>) e Auditoria</h2>
+  </div>
+
+  <div class="grid-2">
+    <div class="box box-sage">
+      <h3>Autenticação Unificada com o WinForms</h3>
+      <ul>
+        <li><strong>Mesmos Usuários:</strong> valida login diretamente em <code>sys_usuarios</code> com junção em <code>sys_niveis</code>.</li>
+        <li><strong>Interoperabilidade PBKDF2-SHA256:</strong> valida o mesmo hash <code>PBKDF2$100000$&lt;salt&gt;$&lt;hash&gt;</code> gerado pelo C#.</li>
+        <li><strong>Upgrade Transparente:</strong> senhas legadas migradas do Paradox são convertidas automaticamente para <code>PBKDF2-SHA256</code> no primeiro login web.</li>
+        <li><strong>Proteção contra Força Bruta:</strong> limite de 3 tentativas por sessão (regra idêntica ao <code>FrmLogin.cs</code>) com bloqueio temporário de 5 minutos.</li>
+        <li><strong>Auditoria Compartilhada:</strong> grava <code>LOGIN_WEB</code>, <code>LOGIN_WEB_FALHA</code> e <code>LOGOUT_WEB</code> com IP na tabela <code>sys_audit_log</code>.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Matriz de Permissões por Módulo (<code>sys_niveis</code>)</h3>
+      <table style="margin-bottom:0;">
+        <thead>
+          <tr>
+            <th>Módulo do Dashboard</th>
+            <th>Permissão Exigida (ou Nível 0 / Master)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Visão Executiva</strong></td>
+            <td><code>financeiro</code>, <code>creceber</code>, <code>cpagar</code>, <code>produtividade</code>, <code>consumo</code> ou <code>proposta</code></td>
+          </tr>
+          <tr>
+            <td><strong>Receber &amp; Pagar</strong></td>
+            <td><code>financeiro</code>, <code>creceber</code> ou <code>cpagar</code></td>
+          </tr>
+          <tr>
+            <td><strong>Fluxo &amp; Projeção</strong></td>
+            <td><code>financeiro</code>, <code>creceber</code> ou <code>cpagar</code></td>
+          </tr>
+          <tr>
+            <td><strong>Obras &amp; Lucro</strong></td>
+            <td><code>produtividade</code>, <code>consumo</code>, <code>financeiro</code> ou <code>creceber</code></td>
+          </tr>
+          <tr>
+            <td><strong>Comercial, Fábrica &amp; RH</strong></td>
+            <td><code>proposta</code>, <code>estoque</code>, <code>formulacao</code>, <code>folha</code>, <code>produtividade</code> ou <code>financeiro</code></td>
+          </tr>
+          <tr>
+            <td><strong>Auditoria &amp; Acessos</strong></td>
+            <td><code>utilitario</code> ou perfil Master (<code>Nível 0 / Total</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 4: IDENTIDADE VISUAL E RESPONSIVIDADE -->
+  <div class="sec-title">
+    <span class="sec-num">4</span>
+    <h2>Layout Responsivo e Paleta de Cores (Padrão Dashboard Boa Vista)</h2>
+  </div>
+
+  <p>
+    O sistema adota integralmente o sistema visual responsivo do Dashboard Boa Vista — combinando o logotipo oficial da
+    <strong>Tecnocril</strong> com a paleta executiva verde-escuro, dourado e fundo areia, tipografia editorial
+    <strong>Lora</strong> + <strong>Plus Jakarta Sans</strong> e experiência otimizada de <strong>320px (smartphones)</strong>
+    até monitores widescreen:
+  </p>
+
+  <div class="palette-row">
+    <span class="swatch"><span class="swatch-dot" style="background:#1a3822;"></span><strong>Verde Escuro 900</strong> <code>#1a3822</code></span>
+    <span class="swatch"><span class="swatch-dot" style="background:#2f613c;"></span><strong>Verde Ação 700</strong> <code>#2f613c</code></span>
+    <span class="swatch"><span class="swatch-dot" style="background:#5f9f5f;"></span><strong>Verde Apoio 500</strong> <code>#5f9f5f</code></span>
+    <span class="swatch"><span class="swatch-dot" style="background:#d9a223;"></span><strong>Dourado Destaque</strong> <code>#d9a223</code></span>
+    <span class="swatch"><span class="swatch-dot" style="background:#faf9f6;"></span><strong>Fundo Areia</strong> <code>#faf9f6</code></span>
+    <span class="swatch"><span class="swatch-dot" style="background:#c2410c;"></span><strong>Alerta Crítico</strong> <code>#c2410c</code></span>
+  </div>
+
+  <div class="grid-3">
+    <div class="box">
+      <h3>Desktop (≥ 1080px)</h3>
+      <p style="font-size:8.2pt;margin:0;">Sidebar lateral fixa em <code>#1a3822</code> com logotipo Tecnocril, barra de filtros rápidos e grades de 3–4 KPIs + 2 gráficos lado a lado.</p>
+    </div>
+    <div class="box">
+      <h3>Tablets (640px–1079px)</h3>
+      <p style="font-size:8.2pt;margin:0;">Menu lateral recolhível em gaveta (<em>drawer</em>), cartões em 2 colunas, tabelas com rolagem horizontal tátil e gráficos adaptáveis.</p>
+    </div>
+    <div class="box">
+      <h3>Smartphones (&lt; 640px)</h3>
+      <p style="font-size:8.2pt;margin:0;">Barra de navegação inferior fixa com troca instantânea de abas em 1 toque, cartões empilhados e atalhos de período (Mês, 30d, Trimestre, Ano, 12m).</p>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 5: CATÁLOGO DE RECURSOS E INDICADORES -->
+  <div class="sec-title">
+    <span class="sec-num">5</span>
+    <h2>Catálogo Completo de Recursos, KPIs e Gráficos Disponíveis</h2>
+  </div>
+
+  <div class="box box-sage" style="margin-bottom:9px;">
+    <h3>Módulo 1 — Visão Executiva (Diretoria &amp; Gerência Financeira)</h3>
+    <div class="grid-2" style="margin-bottom:0;">
+      <ul>
+        <li><strong>KPI Faturamento Líquido:</strong> valor líquido de <code>fat_faturamentos</code> (considerando <code>acres1..4</code> e todos os 6 descontos <code>desc1..6</code>), qtd de faturas, área faturada (m²) e variação % vs. período anterior.</li>
+        <li><strong>KPI Receita Recebida (Caixa):</strong> total efetivamente liquidado em <code>fin_contas_receber</code> no período, quantidade de baixas, juros recebidos e variação %.</li>
+        <li><strong>KPI Saídas Pagas (Pagar + Despesas Fixas):</strong> soma quitada de <code>fin_contas_pagar</code> + <code>fin_despesas_fixas</code> e saldo operacional líquido (Recebido − Pago).</li>
+      </ul>
+      <ul>
+        <li><strong>KPI Saldo Atual do Caixa:</strong> saldo acumulado global de <code>fin_fluxo_caixa</code> + entradas, saídas e resultado líquido no período.</li>
+        <li><strong>KPI Inadimplência a Receber:</strong> total vencido em aberto, qtd de duplicatas, nº de clientes inadimplentes e alerta de Contas a Pagar vencidas.</li>
+        <li><strong>KPI Obras &amp; Pipeline Comercial:</strong> obras em andamento, propostas aprovadas vs. emitidas e taxa de conversão (%).</li>
+        <li><strong>4 Gráficos (12 Meses):</strong> Receita × Despesas Pagas; Fluxo de Caixa Entradas × Saídas; Faturamento × Propostas Aprovadas; Top Obras (Recebido × Gastos).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box" style="margin-bottom:9px;">
+    <h3>Módulo 2 — Financeiro: Contas a Receber, Contas a Pagar &amp; Despesas Fixas</h3>
+    <ul>
+      <li><strong>4 KPIs da Carteira:</strong> Previsto a Receber no Período (% recebido), Carteira a Receber Aberta/Vencida, Carteira a Pagar Aberta/Vencida e Despesas Fixas do Período (pagas × abertas).</li>
+      <li><strong>Aging Comparativo (Receber × Pagar):</strong> gráfico e tabela em 6 faixas de vencimento/atraso (<em>A vencer</em>, <em>1–30d</em>, <em>31–60d</em>, <em>61–90d</em>, <em>91–180d</em> e <em>&gt;180d</em>).</li>
+      <li><strong>Recebimentos por Banco / Local de Cobrança:</strong> gráfico de rosca e tabela por <code>fin_contas_receber.local</code> (Bradesco, Itaú, Caixa, etc.) detalhando baixas, juros, descontos e valor líquido.</li>
+      <li><strong>Ranking dos Maiores Inadimplentes + Despesas Fixas:</strong> top 15 clientes com duplicatas vencidas (qtd, vencimento mais antigo, maior atraso em dias e saldo) + quadro de despesas fixas do período — ambos com <strong>exportação CSV</strong>.</li>
+      <li><strong>Consulta Detalhada de Títulos:</strong> pesquisa unificada de Contas a Receber ou Contas a Pagar por vencimento/pagamento, status (<code>Em Aberto</code>, <code>Vencidos</code>, <code>Pagos</code>, <code>Cancelados</code>) e busca livre + <strong>exportação CSV</strong> (até 1.500 registros).</li>
+    </ul>
+  </div>
+
+  <div class="box box-sage" style="margin-bottom:9px;">
+    <h3>Módulo 3 — Fluxo de Caixa &amp; Projeção Futura (30 / 60 / 90 / 180 dias)</h3>
+    <ul>
+      <li><strong>4 KPIs de Tesouraria:</strong> Saldo Anterior ao Período, Entradas, Saídas e Saldo Atual Consolidado.</li>
+      <li><strong>Motor de Projeção de Caixa Futura:</strong> réplica exata de <code>FrmFluxoCaixa [F9]</code> — projeta Saldo Atual + Contas a Receber abertas futuras − Contas a Pagar abertas futuras − Despesas Fixas em aberto, em horizontes de <strong>30, 60, 90 ou 180 dias</strong>, com gráfico interativo, <strong>alerta automático de saldo negativo</strong> (menor saldo e data crítica) e <strong>exportação CSV</strong>.</li>
+      <li><strong>Extrato Analítico do Fluxo de Caixa:</strong> saldo acumulado recalculado dinamicamente em ordem cronológica (corrigindo divergências do legado), filtro por origem (<code>DUPREC</code>, <code>DUPPAG</code>, <code>DESPFIX</code>, <code>MANUAL</code>, Entradas ou Saídas) + <strong>exportação CSV</strong>.</li>
+      <li><strong>Fechamentos Diários e Mensais:</strong> histórico consolidado de <code>fin_fluxo_fechamentos</code> e <code>fin_fluxo_mensal</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box" style="margin-bottom:9px;">
+    <h3>Módulo 4 — Obras, Fechamento, DRE &amp; Lucratividade</h3>
+    <ul>
+      <li><strong>4 KPIs de Obras:</strong> carteira por posição (<code>ANDAMENTO</code>, <code>PARADA</code>, <code>FECHADA</code>), Recebido vs. Faturado vs. Previsto, Gastos Totais e Lucro Realizado com margem média e diagnóstico (<span class="pill pill-green">LUCRO</span> / <span class="pill pill-gold">A RECEBER</span> / <span class="pill pill-danger">PREJUÍZO</span>).</li>
+      <li><strong>Composição de Custos &amp; DRE Interativo por Obra:</strong> gráfico de custos (Matéria-Prima, Salário Base, Encargos, Empreiteiros) e <strong>drill-down em 1 clique</strong> sobre qualquer obra exibindo o DRE completo em 11 linhas (Orçamento, Faturado, Recebido, Saldo a Receber, MP, MO, Encargos, Empreiteiros, Resultado Caixa e Resultado Competência) + produtividade (m²/h) e consumo (kg/m²).</li>
+      <li><strong>Medições Pendentes &amp; Plano de Faturamento:</strong> relação de medições ainda não faturadas (<code>obra_medicoes</code>) e parcelas previstas em <code>fin_plano_faturamento</code> + exportação CSV da carteira de obras.</li>
+    </ul>
+  </div>
+
+  <div class="box box-sage" style="margin-bottom:9px;">
+    <h3>Módulo 5 — Comercial, Indústria/Estoque &amp; RH/Folha</h3>
+    <ul>
+      <li><strong>Comercial, Vendedores &amp; Comissões:</strong> propostas emitidas × aprovadas (<code>AC</code> Com NF / <code>AS</code> Sem NF), taxa de conversão, vendas consumidor final, ranking de vendedores (valor total e ticket médio) e fechamentos recentes de comissões (<code>fin_comissao_meses</code> descontando despesas).</li>
+      <li><strong>Indústria, Estoque &amp; Compras:</strong> capital imobilizado em Matéria-Prima, <strong>alertas de matérias-primas abaixo do estoque mínimo</strong> (com déficit e exportação CSV), estoque de produtos prontos (kg), Ordens de Fabricação (OFs), transferências líquidas para obras e acompanhamento de compras a fornecedores (<code>PENDENTE → ENTREGUE → LIBERADO</code>).</li>
+      <li><strong>RH, Ponto &amp; Folha de Pagamento:</strong> quadro de funcionários ativos, apuração exata de horas trabalhadas no período (normais, extras, faltas e apontamentos não confirmados via <code>TIME_TO_SEC/3600</code>), KPIs da última folha (Bruto, Líquido, Adiantamentos e FGTS 8%) e gráfico de evolução das últimas 12 competências.</li>
+    </ul>
+  </div>
+
+  <div class="box box-gold" style="margin-bottom:9px;">
+    <h3>Módulo 6 — Auditoria &amp; Governança (Restrito a Nível 0 / Utilitários)</h3>
+    <ul>
+      <li><strong>Mapa de Usuários e Níveis:</strong> lista contas de <code>sys_usuarios</code>, perfil vinculado, módulos liberados e selo de segurança da senha (<code>PBKDF2-SHA256</code> vs. legado pendente de upgrade).</li>
+      <li><strong>Trilha Unificada (<code>sys_audit_log</code>):</strong> histórico pesquisável por módulo, usuário, ação ou detalhe — unificando eventos do ERP Windows Forms e acessos do Dashboard Online.</li>
+    </ul>
+  </div>
+
+  <!-- SEÇÃO 6: MAPEAMENTO WINFORMS -> DASHBOARD -->
+  <div class="sec-title">
+    <span class="sec-num">6</span>
+    <h2>Mapeamento: Telas do Sistema Windows Forms → Dashboard Online</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Telas do ERP Windows Forms</th>
+        <th style="width:26%;">Tabelas MySQL Consultadas</th>
+        <th>Disponibilização no Dashboard Online</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>FrmLogin</code>, <code>FrmUsuarios</code>, <code>FrmPerfis</code>, <code>FrmLogs</code></td>
+        <td><code>sys_usuarios</code>, <code>sys_niveis</code>, <code>sys_audit_log</code></td>
+        <td>Login unificado PBKDF2-SHA256, bloqueio 3 tentativas, controle RBAC por aba e Módulo de Auditoria.</td>
+      </tr>
+      <tr>
+        <td><code>FrmContasReceber [F7]</code>, <code>FrmContasPagar [F8]</code></td>
+        <td><code>fin_contas_receber</code>, <code>fin_contas_pagar</code>, <code>fin_despesas_fixas</code></td>
+        <td>KPIs financeiros, Aging comparativo 6 faixas, bancos/locais, top inadimplentes, despesas fixas e busca + CSV.</td>
+      </tr>
+      <tr>
+        <td><code>FrmFluxoCaixa [F9]</code></td>
+        <td><code>fin_fluxo_caixa</code>, <code>fin_fluxo_fechamentos</code>, <code>fin_fluxo_mensal</code></td>
+        <td>Saldo em tempo real, gráfico 12 meses, Projeção 30/60/90/180d com alerta negativo, extrato e fechamentos + CSV.</td>
+      </tr>
+      <tr>
+        <td><code>FrmFechamentoObra [F6]</code>, <code>FrmMedicoes</code>, <code>FrmFaturamento</code>, <code>FrmMaoObraTerceirizada</code></td>
+        <td><code>obra_fechamentos</code>, <code>obra_medicoes</code>, <code>fat_faturamentos</code>, <code>fin_plano_faturamento</code>, <code>obra_empreiteiros</code></td>
+        <td>Faturamento líquido, carteira de obras com diagnóstico, composição de custos, DRE interativo em 1 clique e medições pendentes + CSV.</td>
+      </tr>
+      <tr>
+        <td><code>FrmPropostas [F1]</code>, <code>FrmOrdemServico [F2]</code>, <code>FrmPedidos [F3]</code>, <code>FrmConsumidorFinal</code>, <code>FrmComissoesVendedores</code></td>
+        <td><code>com_propostas</code>, <code>com_pedidos</code>, <code>cad_vendedores</code>, <code>fin_comissao_meses/itens</code></td>
+        <td>Conversão AC/AS, vendas varejo, evolução 12m vs. faturamento, ranking de vendedores e fechamentos de comissão.</td>
+      </tr>
+      <tr>
+        <td><code>FrmPosicaoEstoque</code>, <code>FrmMateriasPrimas</code>, <code>FrmOrdemFabricacao</code>, <code>FrmComprasFornecedor</code></td>
+        <td><code>prod_materias_primas</code>, <code>est_produtos_prontos</code>, <code>prod_ordens_fabricacao</code>, <code>est_transferencias_obra</code>, <code>fin_compras_fornecedor</code></td>
+        <td>Capital em estoque MP, alertas de reposição abaixo do mínimo (+ CSV), produção de OFs, transferências e compras.</td>
+      </tr>
+      <tr>
+        <td><code>FrmControleHoras [F10]</code>, <code>FrmFolhaPagamento [F11]</code></td>
+        <td><code>rh_funcionarios</code>, <code>rh_controle_horas</code>, <code>rh_folha_pagamento</code></td>
+        <td>Funcionários ativos, horas normais/extras/faltas/pendências, última folha (Bruto/Líquido/FGTS 8%) e gráfico 12 competências.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SEÇÃO 7: CHECKLIST DE PUBLICAÇÃO -->
+  <div class="sec-title">
+    <span class="sec-num">7</span>
+    <h2>Checklist de Publicação na KingHost (<code>tecnocrilonline.com.br/dashboard</code>)</h2>
+  </div>
+
+  <div class="grid-2">
+    <div class="box">
+      <h3>Implantação em 5 Passos</h3>
+      <ul>
+        <li>No Painel KingHost, confirmar <strong>PHP 8.1+</strong> ativo no domínio <code>tecnocrilonline.com.br</code>.</li>
+        <li>Enviar o conteúdo de <code>dashboard_web/</code> via FTP/SFTP para <code>www/dashboard/</code>.</li>
+        <li>Copiar <code>config.example.php</code> para <code>config.php</code> e informar host (<code>mysql.tecnocrilonline.com.br</code>), banco, usuário e senha.</li>
+        <li>Ativar certificado SSL (Let's Encrypt) e descomentar o redirecionamento HTTPS em <code>.htaccess</code>.</li>
+        <li>Acessar <code>http://www.tecnocrilonline.com.br/dashboard/</code> no PC e celular e autenticar com um usuário do WinForms.</li>
+      </ul>
+    </div>
+    <div class="box box-sage">
+      <h3>Recursos Transversais Incluídos</h3>
+      <ul>
+        <li><strong>Filtros Globais Inteligentes:</strong> 6 presets (Mês Atual, Anterior, 30d, Trimestre, Ano, 12m) + Base <em>Produção (Atual)</em> ou <em>Completa (+ Arquivo)</em>.</li>
+        <li><strong>7 Exportações CSV (Excel PT-BR):</strong> Títulos, Inadimplentes, Despesas Fixas, Fluxo de Caixa, Projeção, Obras e Estoque Mínimo MP.</li>
+        <li><strong>Impressão Executiva:</strong> folha <code>@media print</code> limpa para reuniões de diretoria.</li>
+        <li><strong>Preservação do Legado:</strong> fontes Delphi 7 permanecem 100% intactos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="doc-footer">
+    <span><strong>Tecnocril Indústria e Comércio de Tintas</strong> • http://www.tecnocrilonline.com.br/dashboard</span>
+    <span>Dashboard Gerencial Online (Diretoria &amp; Financeiro) • Compatível com KingHost</span>
+  </footer>
+
+</body>
+</html>
