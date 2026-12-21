@@ -5,6 +5,9 @@
 /tecnocrilsiteantigo/
 /tecnocril_fontes_Delphi/
 
+# Saida compilada do instalador (Inno Setup)
+src/installer/output/
+
 # Configuracoes locais com credenciais (manter apenas *.example)
 src/Tecnocril.WinForms/App.config
 src/Tecnocril.ParadoxToMySql/appsettings.local.json
