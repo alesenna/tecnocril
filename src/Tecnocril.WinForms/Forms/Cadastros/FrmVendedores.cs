@@ -81,7 +81,7 @@ namespace Tecnocril.WinForms.Forms.Cadastros
             txtTelefone.Text = v.Tel;
             txtCelular.Text = v.Celular;
             txtEmail.Text = v.Email;
-            txtObs.Text = v.Obs;
+            txtObs.Text = UiHelpers.LimparRtf(v.Obs);
             UiHelpers.SetOptionalDate(dtpAdmissao, v.DataAdmissao);
             UiHelpers.SetOptionalDate(dtpDemissao, v.DataDemissao);
             btnExcluir.Enabled = v.CodVendedor > 0;

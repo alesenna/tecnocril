@@ -142,7 +142,7 @@ namespace Tecnocril.WinForms.Forms.Comercial
             numValorDinheiro.Value = Math.Min(numValorDinheiro.Maximum, Math.Max(0, p.ValorDinheiro));
             txtTroco.Text = p.Troco.ToString("N2");
             cmbCondPgto.Text = p.DescCond;
-            txtObsPedido.Text = p.ObsPedido;
+            txtObsPedido.Text = UiHelpers.LimparRtf(p.ObsPedido);
 
             // Itens
             _itensAtuais = p.Codigo > 0 ? await _repo.ListarItensAsync(p.Codigo) : new List<PedidoItem>();

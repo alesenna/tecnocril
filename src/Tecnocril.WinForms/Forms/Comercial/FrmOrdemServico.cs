@@ -109,7 +109,7 @@ namespace Tecnocril.WinForms.Forms.Comercial
             string sit = string.Equals(os.Fechado, "AS", StringComparison.OrdinalIgnoreCase) ? "AS" : "AC";
             cmbFechado.SelectedItem = sit;
             txtPedidoN.Text = os.PedidoN.HasValue ? os.PedidoN.Value.ToString() : string.Empty;
-            txtObsServico.Text = os.ObsServico;
+            txtObsServico.Text = UiHelpers.LimparRtf(os.ObsServico);
 
             _itensAtuais = os.Codigo > 0 ? await _repo.ListarItensAsync(os.Codigo) : new List<PedidoItem>();
             BindItensGrid();

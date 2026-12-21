@@ -60,8 +60,8 @@ namespace Tecnocril.WinForms.Forms.Cadastros
             txtEndRef.Text = c.EndRefere;
             numTraco.Value = Math.Min(numTraco.Maximum, Math.Max(0, c.Traco));
             numCodForm.Value = c.CodFormulacao.HasValue ? Math.Max(0, c.CodFormulacao.Value) : 0;
-            txtFormula.Text = c.Formula;
-            txtDesc.Text = c.Descricao;
+            txtFormula.Text = UiHelpers.LimparRtf(c.Formula);
+            txtDesc.Text = UiHelpers.LimparRtf(c.Descricao);
             btnExcluir.Enabled = c.CodCor > 0;
         }
 

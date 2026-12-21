@@ -239,5 +239,33 @@ namespace Tecnocril.WinForms.UI
         }
 
         public static DateTime? GetOptionalDate(DateTimePicker dtp) => dtp.Checked ? dtp.Value.Date : (DateTime?)null;
+
+        /// <summary>
+        /// Converte conteúdo RTF legado (salvo pelo TDBRichEdit do Delphi 7/Paradox, ex.: {\rtf1\ansi...})
+        /// em texto puro legível com quebras de linha CRLF compatíveis com TextBox multiline e RDLC.
+        /// Se o texto já estiver em formato plano, retorna intacto.
+        /// </summary>
+        public static string LimparRtf(string texto)
+        {
+            if (string.IsNullOrEmpty(texto)) return string.Empty;
+            string trimmed = texto.TrimStart();
+            if (!trimmed.StartsWith(@"{\rtf", StringComparison.OrdinalIgnoreCase))
+                return texto;
+
+            try
+            {
+                using (var rtb = new RichTextBox())
+                {
+                    rtb.Rtf = trimmed;
+                    string plain = rtb.Text ?? string.Empty;
+                    plain = plain.Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", Environment.NewLine);
+                    return plain.TrimEnd('\r', '\n', ' ');
+                }
+            }
+            catch
+            {
+                return texto;
+            }
+        }
     }
 }

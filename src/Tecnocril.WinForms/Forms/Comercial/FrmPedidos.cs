@@ -119,7 +119,7 @@ namespace Tecnocril.WinForms.Forms.Comercial
             txtPlaca.Text = p.PlacaTranspN;
             UiHelpers.SetOptionalDate(dtpDataSaida, p.DataSaidaPed);
             cmbCondPgto.Text = p.DescCond;
-            txtObsPedido.Text = p.ObsPedido;
+            txtObsPedido.Text = UiHelpers.LimparRtf(p.ObsPedido);
 
             _itensAtuais = p.Codigo > 0 ? await _repo.ListarItensAsync(p.Codigo) : new List<PedidoItem>();
             foreach (var it in _itensAtuais) it.RecalcularPedidoKgr();

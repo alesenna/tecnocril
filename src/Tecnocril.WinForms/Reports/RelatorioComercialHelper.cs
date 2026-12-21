@@ -43,25 +43,7 @@ namespace Tecnocril.WinForms.Reports
             return Array.Empty<byte>();
         }
 
-        public static string LimparRtf(string texto)
-        {
-            if (string.IsNullOrEmpty(texto)) return string.Empty;
-            string trimmed = texto.TrimStart();
-            if (!trimmed.StartsWith(@"{\rtf", StringComparison.OrdinalIgnoreCase))
-                return texto;
-            try
-            {
-                using (var rtb = new RichTextBox())
-                {
-                    rtb.Rtf = texto;
-                    return rtb.Text;
-                }
-            }
-            catch
-            {
-                return texto;
-            }
-        }
+        public static string LimparRtf(string texto) => UI.UiHelpers.LimparRtf(texto);
 
         public static void AbrirPropostaPagina1(
             IWin32Window owner,

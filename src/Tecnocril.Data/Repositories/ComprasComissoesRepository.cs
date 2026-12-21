@@ -370,7 +370,7 @@ ORDER BY d.data DESC, d.codigo DESC;";
                         // Busca títulos EFETIVAMENTE PAGOS do vendedor no período (corrigindo bugs do legado!)
                         var titulos = (await conn.QueryAsync<ContaReceberItem>(@"
 SELECT r.codigodup AS CodigoDup, r.codigopedido AS CodigoPedido,
-       COALESCE(NULLIF(r.dupnumero,''), r.codpedido2, CAST(r.codigodup AS CHAR)) AS DupNumero,
+       COALESCE(NULLIF(r.dupnumero,''), NULLIF(r.codpedido2,''), CAST(r.codigodup AS CHAR) COLLATE utf8mb4_unicode_ci) AS DupNumero,
        r.dataemissaoped AS DataEmissaoPed, r.datapgto AS DataPgto,
        CASE WHEN COALESCE(r.totalpago, 0) > 0 THEN r.totalpago ELSE COALESCE(r.valor, 0) END AS TotalPago
 FROM fin_contas_receber r

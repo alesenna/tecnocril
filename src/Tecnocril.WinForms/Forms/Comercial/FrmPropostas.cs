@@ -143,23 +143,23 @@ namespace Tecnocril.WinForms.Forms.Comercial
             // Obs Proposta
             string sit = string.IsNullOrWhiteSpace(p.Fechado) ? "NA" : p.Fechado.Trim().ToUpperInvariant();
             cmbFechado.SelectedItem = cmbFechado.Items.Contains(sit) ? sit : "NA";
-            txtOutrosPed.Text = p.OutrosPed;
+            txtOutrosPed.Text = UiHelpers.LimparRtf(p.OutrosPed);
 
             // Obs Fixas
             txtObsFixaPropN.Text = p.PropN;
-            txtObsProp1.Text = p.ObsProp1;
-            txtObsProp2.Text = p.ObsProp2;
-            txtObsProp3.Text = p.ObsProp3;
-            txtObsProp5.Text = p.ObsProp5;
-            txtObsProp6.Text = p.ObsProp6;
-            txtObsProp7.Text = p.ObsProp7;
+            txtObsProp1.Text = UiHelpers.LimparRtf(p.ObsProp1);
+            txtObsProp2.Text = UiHelpers.LimparRtf(p.ObsProp2);
+            txtObsProp3.Text = UiHelpers.LimparRtf(p.ObsProp3);
+            txtObsProp5.Text = UiHelpers.LimparRtf(p.ObsProp5);
+            txtObsProp6.Text = UiHelpers.LimparRtf(p.ObsProp6);
+            txtObsProp7.Text = UiHelpers.LimparRtf(p.ObsProp7);
 
             // Email
             txtEmail.Text = p.Email;
             txtCopiaEmail.Text = p.CopiaEmail;
             txtEmailTitulo.Text = p.Titulo;
             txtEmailAnexos.Text = p.Anexos;
-            txtEmailTexto.Text = p.Texto;
+            txtEmailTexto.Text = UiHelpers.LimparRtf(p.Texto);
 
             // Itens e Fotos
             _itensAtuais = p.Codigo > 0 ? await _repo.ListarItensAsync(p.Codigo) : new List<PropostaItem>();
@@ -749,12 +749,12 @@ namespace Tecnocril.WinForms.Forms.Comercial
         private void ExibirObsPadrao(PropostaObsPadrao o)
         {
             lblObsNumero.Text = o.Codigo > 0 ? $"Obs. Padrão Nº {o.Codigo} ({_obsPadraoIdx + 1}/{_obsPadraoLista.Count})" : "Obs. Padrão (novo)";
-            txtCfgItem1.Text = o.Item1;
-            txtCfgItem2.Text = o.Item2;
-            txtCfgItem4.Text = o.Item4;
-            txtCfgItem5.Text = o.Item5;
-            txtCfgItem6.Text = o.Item6;
-            txtCfgItem7.Text = o.Item7;
+            txtCfgItem1.Text = UiHelpers.LimparRtf(o.Item1);
+            txtCfgItem2.Text = UiHelpers.LimparRtf(o.Item2);
+            txtCfgItem4.Text = UiHelpers.LimparRtf(o.Item4);
+            txtCfgItem5.Text = UiHelpers.LimparRtf(o.Item5);
+            txtCfgItem6.Text = UiHelpers.LimparRtf(o.Item6);
+            txtCfgItem7.Text = UiHelpers.LimparRtf(o.Item7);
             DefinirEdicaoObsPadrao(false);
         }
 

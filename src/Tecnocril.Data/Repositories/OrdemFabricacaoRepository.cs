@@ -70,7 +70,7 @@ SELECT i.codigomat AS CodigoMat, i.codproposta AS CodProposta,
        c.codformulacao AS CodFormCor
 FROM com_pedido_itens i
 LEFT JOIN cad_produtos p ON p.codigomat = i.codprod
-LEFT JOIN cad_cores c ON CAST(c.codcor AS CHAR) = TRIM(i.codcor)
+LEFT JOIN cad_cores c ON CAST(c.codcor AS CHAR) COLLATE utf8mb4_unicode_ci = TRIM(i.codcor)
 WHERE i.codproposta = @Cod
 ORDER BY i.codigomat;";
             using (var conn = _factory.CreateConnection())
