@@ -12,6 +12,14 @@ src/installer/output/
 src/Tecnocril.WinForms/App.config
 src/Tecnocril.ParadoxToMySql/appsettings.local.json
 dashboard_web/config.php
+app_medicoes/backend/config.php
+
+# Build Android / Gradle (App Medicoes)
+app_medicoes/android/.gradle/
+app_medicoes/android/.idea/
+app_medicoes/android/local.properties
+app_medicoes/android/build/
+app_medicoes/android/app/build/
 
 # Build .NET / Visual Studio
 **/bin/

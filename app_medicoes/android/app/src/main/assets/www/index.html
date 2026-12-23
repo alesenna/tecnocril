@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#13233A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Tecnocril — Medições de Obras</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/img/icon-192.png" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <span id="loadingText">Carregando...</span>
+  </div>
+
+  <!-- ==================== TELA DE LOGIN ==================== -->
+  <section id="viewLogin" class="view-login">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/img/logotipo.png" alt="Tecnocril" class="login-logo" onerror="this.style.display='none'" />
+        <h1>Tecnocril Medições</h1>
+        <p>Orçamento de Obras • Clientes &amp; Equipe Tecnocril</p>
+      </div>
+
+      <!-- SELETOR DE PERFIL: CLIENTE FINAL (PLAY STORE) vs EQUIPE TECNOCRIL -->
+      <div class="seg-control" style="margin-bottom:14px;">
+        <button type="button" id="segLoginCliente" class="seg-btn active">🏠 Sou Cliente</button>
+        <button type="button" id="segLoginEquipe" class="seg-btn">👷 Equipe Tecnocril</button>
+      </div>
+
+      <!-- FORMULÁRIO 1: CLIENTE FINAL (ENTRAR OU CRIAR CONTA) -->
+      <div id="boxLoginCliente">
+        <form id="formClienteLogin" class="login-form" autocomplete="on">
+          <label class="field-label" for="cliLoginEmail">Seu E-mail</label>
+          <input id="cliLoginEmail" type="email" class="input" placeholder="voce@email.com" autocomplete="email" required />
+
+          <label class="field-label" for="cliLoginSenha">Sua Senha</label>
+          <input id="cliLoginSenha" type="password" class="input" placeholder="Digite sua senha" autocomplete="current-password" required />
+
+          <div id="cliLoginErro" class="alert-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Entrar e Medir Minha Obra</button>
+          <button type="button" id="btnIrCadastroCli" class="btn btn-outline btn-block" style="margin-top:4px;">
+            ✨ Não tem conta? Cadastrar Grátis
+          </button>
+        </form>
+
+        <form id="formClienteReg" class="login-form hidden" autocomplete="on">
+          <label class="field-label" for="regNome">Nome Completo / Razão Social *</label>
+          <input id="regNome" type="text" class="input input-sm" placeholder="Seu nome ou empresa" required />
+
+          <label class="field-label" for="regEmail">E-mail *</label>
+          <input id="regEmail" type="email" class="input input-sm" placeholder="voce@email.com" required />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label class="field-label" for="regTel">WhatsApp / Tel.</label>
+              <input id="regTel" type="tel" class="input input-sm" placeholder="(31) 99999-9999" />
+            </div>
+            <div>
+              <label class="field-label" for="regDoc">CPF / CNPJ</label>
+              <input id="regDoc" type="text" class="input input-sm" placeholder="Opcional" />
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
+            <div>
+              <label class="field-label" for="regCidade">Cidade</label>
+              <input id="regCidade" type="text" class="input input-sm" placeholder="Belo Horizonte" />
+            </div>
+            <div>
+              <label class="field-label" for="regUf">UF</label>
+              <input id="regUf" type="text" class="input input-sm" maxlength="2" placeholder="MG" />
+            </div>
+          </div>
+
+          <label class="field-label" for="regSenha">Crie uma Senha (mín. 6 caracteres) *</label>
+          <input id="regSenha" type="password" class="input input-sm" placeholder="••••••" minlength="6" required />
+
+          <div id="cliRegErro" class="alert-error hidden"></div>
+
+          <button type="submit" class="btn btn-emerald btn-lg btn-block">Criar Conta &amp; Começar</button>
+          <button type="button" id="btnVoltarLoginCli" class="link-btn">Já tenho conta — Voltar ao Login</button>
+        </form>
+      </div>
+
+      <!-- FORMULÁRIO 2: EQUIPE TECNOCRIL (ERP) -->
+      <form id="formLogin" class="login-form hidden" autocomplete="on">
+        <label class="field-label" for="loginUsuario">Usuário do Sistema Tecnocril</label>
+        <input id="loginUsuario" type="text" class="input" placeholder="Ex.: JOAO" autocomplete="username" required />
+
+        <label class="field-label" for="loginSenha">Senha</label>
+        <input id="loginSenha" type="password" class="input" placeholder="Digite sua senha" autocomplete="current-password" required />
+
+        <div id="loginErro" class="alert-error hidden"></div>
+
+        <button type="submit" id="btnEntrar" class="btn btn-primary btn-lg btn-block">
+          Entrar como Equipe Tecnocril
+        </button>
+      </form>
+
+      <div class="login-server-box">
+        <button type="button" id="btnToggleServerLogin" class="link-btn">
+          ⚙ Configurar servidor da API (<span id="lblServerShort">Mesmo servidor</span>)
+        </button>
+        <div id="boxServerLogin" class="server-config-panel hidden">
+          <label class="field-label" for="inpApiUrlLogin">URL Base da API</label>
+          <input id="inpApiUrlLogin" type="url" class="input input-sm" placeholder="Deixe vazio para usar o servidor atual" />
+          <div class="preset-row">
+            <button type="button" class="chip" data-preset="https://www.tecnocrilonline.com.br/medicoes">Produção KingHost</button>
+            <button type="button" class="chip" data-preset="http://10.0.2.2:5188">Emulador (10.0.2.2)</button>
+            <button type="button" class="chip" data-preset="http://localhost:5188">Localhost</button>
+          </div>
+          <button type="button" id="btnSalvarServerLogin" class="btn btn-outline btn-sm btn-block">Salvar Servidor</button>
+        </div>
+      </div>
+
+      <p class="login-hint">
+        Acesso liberado para perfis com permissão em <strong>Comercial / Propostas</strong> ou <strong>Consumo / Medições</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SHELL PRINCIPAL (LOGADO) ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btnBack" class="icon-btn hidden" aria-label="Voltar">←</button>
+        <div>
+          <div id="topbarTitle" class="topbar-title">Evolução de Obras</div>
+          <div id="topbarSub" class="topbar-sub">Tecnocril Medições</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" id="btnRefresh" class="icon-btn" aria-label="Atualizar" title="Atualizar">↻</button>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+      <!-- ===== ABA 1: DASHBOARD DE EVOLUÇÃO DAS OBRAS ===== -->
+      <section id="tabDashboard" class="tab-view">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-navy">
+            <div class="kpi-label">Obras Andamento</div>
+            <div id="kpiObras" class="kpi-value">0</div>
+            <div id="kpiAlertas" class="kpi-foot">0 acima de 105%</div>
+          </div>
+          <div class="kpi-card kpi-emerald">
+            <div class="kpi-label">Evolução Geral</div>
+            <div id="kpiEvolucao" class="kpi-value">0%</div>
+            <div id="kpiMedidoPrev" class="kpi-foot">0 / 0 m²</div>
+          </div>
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-label">Propostas Abertas</div>
+            <div id="kpiPropostas" class="kpi-value">0</div>
+            <div class="kpi-foot">Prontas p/ medir</div>
+          </div>
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-label">Medições (30d)</div>
+            <div id="kpiMed30d" class="kpi-value">0</div>
+            <div id="kpiSaldo" class="kpi-foot">Saldo: 0 m²</div>
+          </div>
+        </div>
+
+        <!-- AÇÕES RÁPIDAS -->
+        <div class="quick-actions">
+          <button type="button" id="btnQuickMedirObra" class="btn btn-primary">+ Medir Obra em Andamento</button>
+          <button type="button" id="btnQuickMedirProp" class="btn btn-accent">+ Medir Proposta</button>
+        </div>
+
+        <!-- GRÁFICO PREVISTO X MEDIDO -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Evolução das Principais Obras (m²)</h2>
+            <span class="badge badge-soft">Previsto × Medido</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartEvolucao" height="220"></canvas>
+          </div>
+        </div>
+
+        <!-- FILTRO E LISTA DE OBRAS DO FECHAMENTO -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Obras — Fechamento &amp; Progresso</h2>
+          </div>
+          <div class="filter-bar">
+            <input id="txtBuscaDash" type="search" class="input input-sm" placeholder="Buscar obra, endereço ou código..." />
+            <div class="chip-row" id="dashStatusChips">
+              <button type="button" class="chip active" data-status="ANDAMENTO">Andamento</button>
+              <button type="button" class="chip" data-status="PARADA">Paradas</button>
+              <button type="button" class="chip" data-status="FECHADA">Fechadas</button>
+              <button type="button" class="chip" data-status="TODAS">Todas</button>
+            </div>
+          </div>
+          <div id="listaObrasDash" class="list-stack"></div>
+        </div>
+
+        <!-- SOLICITAÇÕES RECEBIDAS DE CLIENTES DO APP (PLAY STORE) -->
+        <div id="cardSolicitacoesDash" class="card hidden">
+          <div class="card-header">
+            <h2>📩 Obras Enviadas por Clientes (App)</h2>
+            <span id="badgeSolicCount" class="badge badge-warn">0 novas</span>
+          </div>
+          <div id="listaSolicDash" class="list-stack"></div>
+          <p class="item-sub" style="margin-top:8px;">
+            Abra <strong>Comercial → Medições App Clientes</strong> no sistema Windows Forms para calcular o custo por formulação e gerar a Proposta oficial.
+          </p>
+        </div>
+
+        <!-- ÚLTIMAS MEDIÇÕES -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Últimas Medições Registradas</h2>
+          </div>
+          <div id="listaRecentesDash" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- ===== ABA 2: OBRAS EM ANDAMENTO & MEDIÇÕES ===== -->
+      <section id="tabObras" class="tab-view hidden">
+        <div class="seg-control">
+          <button type="button" id="segObrasPedidos" class="seg-btn active">Obras / Pedidos</button>
+          <button type="button" id="segMedicoesHist" class="seg-btn">Histórico Medições</button>
+        </div>
+
+        <div class="search-row">
+          <input id="txtBuscaObras" type="search" class="input input-sm" placeholder="Buscar nº proposta, cliente ou obra..." />
+          <button type="button" id="btnBuscarObras" class="btn btn-primary btn-sm">Buscar</button>
+        </div>
+
+        <div id="paneObrasPedidos" class="list-stack"></div>
+        <div id="paneMedicoesHist" class="list-stack hidden"></div>
+      </section>
+
+      <!-- ===== ABA 3: PROPOSTAS (MEDIÇÃO DE ORÇAMENTO) ===== -->
+      <section id="tabPropostas" class="tab-view hidden">
+        <div class="search-row">
+          <input id="txtBuscaPropostas" type="search" class="input input-sm" placeholder="Buscar nº proposta, cliente ou obra..." />
+          <button type="button" id="btnBuscarPropostas" class="btn btn-primary btn-sm">Buscar</button>
+        </div>
+        <div class="chip-row" id="propStatusChips" style="margin-bottom:10px;">
+          <button type="button" class="chip active" data-pstatus="ABERTAS">Não Aprovadas (NA)</button>
+          <button type="button" class="chip" data-pstatus="APROVADAS">Aprovadas (AC/AS)</button>
+          <button type="button" class="chip" data-pstatus="TODAS">Todas</button>
+        </div>
+        <div id="listaPropostas" class="list-stack"></div>
+      </section>
+
+      <!-- ===== ABA 4: PERFIL & CONFIGURAÇÃO DO SERVIDOR ===== -->
+      <section id="tabPerfil" class="tab-view hidden">
+        <div class="card">
+          <div class="profile-head">
+            <div id="perfilAvatar" class="avatar">U</div>
+            <div>
+              <div id="perfilNome" class="profile-name">Usuário</div>
+              <div id="perfilNivel" class="profile-role">Perfil</div>
+            </div>
+          </div>
+          <div id="perfilPerms" class="chip-row" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Conexão com Servidor / Emulador</h2></div>
+          <label class="field-label" for="inpApiUrlPerfil">URL Base da API</label>
+          <input id="inpApiUrlPerfil" type="url" class="input input-sm" placeholder="Vazio = servidor atual" />
+          <div class="preset-row" style="margin-top:8px;">
+            <button type="button" class="chip" data-preset-perfil="https://www.tecnocrilonline.com.br/medicoes">KingHost (Prod)</button>
+            <button type="button" class="chip" data-preset-perfil="http://10.0.2.2:5188">Emulador Android</button>
+            <button type="button" class="chip" data-preset-perfil="http://localhost:5188">Localhost</button>
+          </div>
+          <button type="button" id="btnSalvarServerPerfil" class="btn btn-primary btn-sm btn-block" style="margin-top:10px;">
+            Aplicar URL do Servidor
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Regras de Medição Ativas</h2></div>
+          <ul class="rules-list">
+            <li><strong>Normal (Fx = N):</strong> <code>Comp × Altura × X</code> (4 casas decimais).</li>
+            <li><strong>Faixa (Fx = S):</strong> <code>Altura × X</code> (comprimento ignorado, igual ao ERP).</li>
+            <li><strong>Desconto de Vãos:</strong> use o botão <code>− Vão</code> ou informe valor negativo para abater janelas/portas.</li>
+            <li><strong>Obra em Andamento:</strong> gera o Resumo (Previsto × Acumulado × Saldo) e atualiza o Fechamento de Obra automaticamente.</li>
+            <li><strong>Proposta (Orçamento):</strong> grava o memorial e permite atualizar a metragem (m²) diretamente na Proposta.</li>
+          </ul>
+        </div>
+
+        <button type="button" id="btnSair" class="btn btn-danger btn-block">Sair da Conta</button>
+      </section>
+
+      <!-- ===== PORTAL DO CLIENTE FINAL (PLAY STORE) ===== -->
+      <section id="tabCliObras" class="tab-view hidden">
+        <div class="editor-banner" style="margin-bottom:12px;">
+          <div class="editor-title" id="cliBannerNome">Bem-vindo à Tecnocril!</div>
+          <div class="editor-sub">Cadastre sua obra, meça as paredes/fachadas e envie para receber o orçamento oficial.</div>
+        </div>
+        <button type="button" id="btnCliNovaObra" class="btn btn-emerald btn-lg btn-block" style="margin-bottom:12px;">
+          + Cadastrar Nova Obra &amp; Medir
+        </button>
+        <div id="listaCliObras" class="list-stack"></div>
+      </section>
+
+      <section id="tabCliCatalogo" class="tab-view hidden">
+        <div class="search-row">
+          <input id="txtBuscaCatalogo" type="search" class="input input-sm" placeholder="Buscar tinta, textura, revestimento..." />
+          <button type="button" id="btnBuscarCatalogo" class="btn btn-primary btn-sm">Buscar</button>
+        </div>
+        <div id="listaCliCatalogo" class="list-stack"></div>
+      </section>
+
+      <!-- ===== TELA DETALHADA: EDITOR DE OBRA E MEDIÇÃO DO CLIENTE FINAL ===== -->
+      <section id="viewCliEditor" class="tab-view hidden">
+        <div class="card compact-card">
+          <div class="card-header">
+            <h2>1. Dados da Sua Obra</h2>
+            <span id="cliEdStatusBadge" class="badge badge-soft">RASCUNHO</span>
+          </div>
+          <label class="field-label" for="cliEdTitulo">Nome da Obra *</label>
+          <input id="cliEdTitulo" type="text" class="input input-sm" placeholder="Ex.: Minha Casa, Fachada Ed. Solar..." />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+            <div>
+              <label class="field-label" for="cliEdTipo">Tipo de Imóvel</label>
+              <select id="cliEdTipo" class="input input-sm">
+                <option value="Residencial">Casa / Residencial</option>
+                <option value="Predial / Condomínio">Prédio / Condomínio</option>
+                <option value="Comercial / Galpão">Comercial / Galpão</option>
+                <option value="Reforma / Repintura">Reforma / Repintura</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="cliEdCep">CEP</label>
+              <input id="cliEdCep" type="text" inputmode="numeric" maxlength="9" class="input input-sm" placeholder="30000-000" />
+            </div>
+          </div>
+
+          <label class="field-label" for="cliEdEnd">Endereço da Obra</label>
+          <input id="cliEdEnd" type="text" class="input input-sm" placeholder="Rua, número e bairro" />
+
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
+            <div>
+              <label class="field-label" for="cliEdCidade">Cidade</label>
+              <input id="cliEdCidade" type="text" class="input input-sm" />
+            </div>
+            <div>
+              <label class="field-label" for="cliEdUf">UF</label>
+              <input id="cliEdUf" type="text" maxlength="2" class="input input-sm" />
+            </div>
+          </div>
+
+          <label class="field-label" for="cliEdObs">Observações (prazo desejado, cor, detalhes)</label>
+          <textarea id="cliEdObs" class="input input-sm" rows="2" placeholder="Opcional..."></textarea>
+        </div>
+
+        <div id="cliCardLancar" class="card compact-card">
+          <div class="card-header">
+            <h2>2. Medir Paredes / Fachadas</h2>
+            <button type="button" id="btnCliEscolherProd" class="btn btn-primary btn-sm">🎨 Escolher Produto</button>
+          </div>
+          <div id="cliMatAtualBox" class="mat-selected-bar">
+            Toque em <strong>Escolher Produto</strong> para selecionar a tinta/revestimento Tecnocril.
+          </div>
+
+          <label class="field-label" for="cliEdLocal">Local Medido *</label>
+          <input id="cliEdLocal" type="text" class="input input-sm" placeholder="Ex.: Fachada frontal, Muro, Parede sala..." />
+          <div id="cliLocaisChips" class="chip-row" style="margin-top:6px;"></div>
+
+          <div class="grid-3" style="margin-top:8px;">
+            <div>
+              <label class="field-label" for="cliEdComp">Comp (m)</label>
+              <input id="cliEdComp" type="text" inputmode="decimal" class="input input-sm num-input" value="0" />
+            </div>
+            <div>
+              <label class="field-label" for="cliEdAlt">Altura (m)</label>
+              <input id="cliEdAlt" type="text" inputmode="decimal" class="input input-sm num-input" value="0" />
+            </div>
+            <div>
+              <label class="field-label" for="cliEdX">Qtd (X)</label>
+              <input id="cliEdX" type="text" inputmode="decimal" class="input input-sm num-input" value="1" />
+            </div>
+          </div>
+
+          <div class="calc-bar">
+            <button type="button" id="btnCliDesconto" class="btn btn-outline btn-sm">± Desconto Vão</button>
+            <div class="calc-total">
+              <span>Área deste lançamento:</span>
+              <strong id="cliEdPrevia">0,0000 m²</strong>
+            </div>
+          </div>
+
+          <label class="field-label" for="cliEdObsItem">Obs. do local (opcional)</label>
+          <input id="cliEdObsItem" type="text" class="input input-sm" placeholder="Ex.: Desconto janela 2x1,5m" />
+
+          <button type="button" id="btnCliLancar" class="btn btn-primary btn-block" style="margin-top:8px;">
+            + Adicionar Medida à Obra
+          </button>
+        </div>
+
+        <div class="card compact-card">
+          <div class="card-header">
+            <h2>Medidas Lançadas (<span id="cliCountDets">0</span>)</h2>
+            <strong id="cliTotalM2" class="total-highlight">0,0000 m²</strong>
+          </div>
+          <div id="cliListaDets" class="list-stack"></div>
+        </div>
+
+        <div class="editor-actions">
+          <button type="button" id="btnCliEnviarTecnocril" class="btn btn-emerald btn-lg btn-block">
+            🚀 Enviar Medição p/ Orçamento Tecnocril
+          </button>
+          <button type="button" id="btnCliSalvarRascunho" class="btn btn-outline btn-block">
+            💾 Salvar Rascunho
+          </button>
+          <button type="button" id="btnCliExcluirObra" class="btn btn-danger-outline btn-block hidden">
+            Excluir Obra
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== TELA DETALHADA: EDITOR DE MEDIÇÃO (OBRA OU PROPOSTA) ===== -->
+      <section id="viewEditorMedicao" class="tab-view hidden">
+        <!-- Banner de Identificação -->
+        <div class="editor-banner">
+          <div class="editor-badge-row">
+            <span id="edModoBadge" class="badge badge-primary">OBRA EM ANDAMENTO</span>
+            <span id="edFaturadaBadge" class="badge badge-soft">NÃO FATURADA</span>
+          </div>
+          <div id="edTituloObra" class="editor-title">Proposta / Obra</div>
+          <div id="edSubCliente" class="editor-sub">Cliente • Vendedor</div>
+        </div>
+
+        <!-- Cabeçalho da Medição -->
+        <div class="card compact-card">
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="edData">Data</label>
+              <input id="edData" type="date" class="input input-sm" />
+            </div>
+            <div id="wrapEdMedNum">
+              <label class="field-label" for="edMedNumero">Medição Nº</label>
+              <input id="edMedNumero" type="number" inputmode="numeric" class="input input-sm" />
+            </div>
+            <div id="wrapEdTipo">
+              <label class="field-label" for="edTipo">Tipo</label>
+              <select id="edTipo" class="input input-sm">
+                <option value="P">P - Parcial</option>
+                <option value="F">F - Final</option>
+                <option value="A">A - Acomp.</option>
+                <option value="O">O - Orç.</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-abas: Lançamento | Resumo -->
+        <div class="seg-control">
+          <button type="button" id="edTabLanc" class="seg-btn active">Lançamento (<span id="edCountLanc">0</span>)</button>
+          <button type="button" id="edTabRes" class="seg-btn">Resumo m²</button>
+        </div>
+
+        <!-- SUB-ABA 1: LANÇAMENTO DE MEDIDAS -->
+        <div id="edPaneLanc">
+          <!-- Seleção de Material -->
+          <div class="card compact-card">
+            <div class="card-header">
+              <h2>1. Material da Proposta</h2>
+              <button type="button" id="btnAddProdExtra" class="link-btn hidden">+ Outro Produto</button>
+            </div>
+            <div id="edMateriaisLista" class="mat-picker"></div>
+            <div id="edMatInfo" class="mat-selected-bar hidden"></div>
+          </div>
+
+          <!-- Formulário de Medida (fiel ao FrmMedicoes) -->
+          <div id="cardFormMedida" class="card compact-card">
+            <div class="card-header">
+              <h2>2. Lançar Área Medida</h2>
+              <span id="edFormulaBadge" class="badge badge-soft">Comp × Alt × X</span>
+            </div>
+
+            <label class="field-label" for="edLocal">Local Medido *</label>
+            <input id="edLocal" type="text" class="input input-sm" placeholder="Ex.: Fachada frontal, Muro, Platibanda..." />
+            <div id="edLocaisChips" class="chip-row" style="margin-top:6px;"></div>
+
+            <div class="grid-3" style="margin-top:10px;">
+              <div>
+                <label class="field-label" for="edComp">Comp (m)</label>
+                <input id="edComp" type="text" inputmode="decimal" class="input input-sm num-input" value="0" />
+              </div>
+              <div>
+                <label class="field-label" for="edAltura">Altura (m)</label>
+                <input id="edAltura" type="text" inputmode="decimal" class="input input-sm num-input" value="0" />
+              </div>
+              <div>
+                <label class="field-label" for="edX">X (qtd)</label>
+                <input id="edX" type="text" inputmode="decimal" class="input input-sm num-input" value="1" />
+              </div>
+            </div>
+
+            <div class="calc-bar">
+              <button type="button" id="btnToggleDesconto" class="btn btn-outline btn-sm" title="Inverte o sinal para descontar janelas/portas">
+                ± Desconto Vão
+              </button>
+              <div class="calc-total">
+                <span>Total:</span>
+                <strong id="edPreviaM2">0,0000 m²</strong>
+              </div>
+            </div>
+
+            <label class="field-label" for="edObsItem">Obs. do Lançamento</label>
+            <input id="edObsItem" type="text" class="input input-sm" placeholder="Opcional (ex.: Janela 2º andar)" />
+
+            <button type="button" id="btnLancarItem" class="btn btn-primary btn-block" style="margin-top:10px;">
+              + Lançar Medição
+            </button>
+          </div>
+
+          <!-- Lista de Lançamentos -->
+          <div class="card compact-card">
+            <div class="card-header">
+              <h2>Itens Lançados</h2>
+              <strong id="edTotalGeralM2" class="total-highlight">0,0000 m²</strong>
+            </div>
+            <div id="edListaDetalhes" class="list-stack"></div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 2: RESUMO DA MEDIÇÃO -->
+        <div id="edPaneRes" class="hidden">
+          <div class="card compact-card">
+            <div class="card-header">
+              <h2>Resumo por Material</h2>
+              <span class="badge badge-soft">Previsto × Medido</span>
+            </div>
+            <div id="edListaResumos" class="list-stack"></div>
+          </div>
+          <div class="card compact-card">
+            <label class="field-label" for="edObsGeral">Observações Gerais da Medição</label>
+            <textarea id="edObsGeral" class="input" rows="3" placeholder="Anotações gerais da visita à obra..."></textarea>
+          </div>
+        </div>
+
+        <!-- Barra de Ações do Editor -->
+        <div class="editor-actions">
+          <button type="button" id="btnSalvarMedicao" class="btn btn-emerald btn-lg btn-block">
+            ✓ Salvar Medição
+          </button>
+          <button type="button" id="btnSalvarEAplicarProp" class="btn btn-primary btn-lg btn-block hidden">
+            ✓ Salvar e Aplicar Metragem na Proposta
+          </button>
+          <button type="button" id="btnExcluirMedicao" class="btn btn-danger-outline btn-block hidden">
+            Excluir Medição
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL: ADICIONAR PRODUTO EXTRA (PARA PROPOSTAS) -->
+    <div id="modalProduto" class="modal hidden">
+      <div class="modal-sheet">
+        <div class="card-header">
+          <h2>Adicionar Material do Catálogo</h2>
+          <button type="button" id="btnFecharModalProd" class="icon-btn-dark">✕</button>
+        </div>
+        <div class="search-row">
+          <input id="txtBuscaProdModal" type="search" class="input input-sm" placeholder="Buscar produto (ex.: GRAFF, TEXTURA...)" />
+          <button type="button" id="btnBuscarProdModal" class="btn btn-primary btn-sm">Buscar</button>
+        </div>
+        <div id="listaProdModal" class="list-stack modal-list"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR — EQUIPE TECNOCRIL -->
+    <nav id="bottomNav" class="bottom-nav">
+      <button type="button" class="nav-item active" data-tab="dashboard">
+        <span class="nav-ico">📊</span>
+        <span class="nav-lbl">Dashboard</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="obras">
+        <span class="nav-ico">🏗️</span>
+        <span class="nav-lbl">Obras</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="propostas">
+        <span class="nav-ico">📋</span>
+        <span class="nav-lbl">Propostas</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="perfil">
+        <span class="nav-ico">👤</span>
+        <span class="nav-lbl">Perfil</span>
+      </button>
+    </nav>
+
+    <!-- BOTTOM NAVIGATION BAR — CLIENTE FINAL (PLAY STORE) -->
+    <nav id="bottomNavCliente" class="bottom-nav hidden" style="grid-template-columns:repeat(3,1fr);">
+      <button type="button" class="nav-item active" data-ctab="cli_obras">
+        <span class="nav-ico">🏠</span>
+        <span class="nav-lbl">Minhas Obras</span>
+      </button>
+      <button type="button" class="nav-item" data-ctab="cli_catalogo">
+        <span class="nav-ico">🎨</span>
+        <span class="nav-lbl">Produtos</span>
+      </button>
+      <button type="button" class="nav-item" data-ctab="perfil">
+        <span class="nav-ico">👤</span>
+        <span class="nav-lbl">Minha Conta</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

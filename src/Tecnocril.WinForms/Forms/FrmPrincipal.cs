@@ -75,6 +75,8 @@ namespace Tecnocril.WinForms.Forms
             btnOrdemServico.Enabled = podeProp;
             btnPedido.Enabled = podeProp;
             btnConsumidorFinal.Enabled = podeProp;
+            btnSolicitacoesApp.Enabled = podeProp || podeCons;
+            mnuSolicitacoesApp.Enabled = podeProp || podeCons;
 
             // Consumo de Obra
             btnCadMedicao.Enabled = podeCons;
@@ -189,6 +191,7 @@ namespace Tecnocril.WinForms.Forms
         private void MnuOrdemServico_Click(object sender, EventArgs e) => AbrirDialogo(new FrmOrdemServico());
         private void MnuPedido_Click(object sender, EventArgs e) => AbrirDialogo(new FrmPedidos());
         private void MnuConsumidorFinal_Click(object sender, EventArgs e) => AbrirDialogo(new FrmConsumidorFinal());
+        private void MnuSolicitacoesApp_Click(object sender, EventArgs e) => AbrirDialogo(new FrmSolicitacoesApp());
 
         // Consumo de Obra
         private void MnuCadMedicao_Click(object sender, EventArgs e) => AbrirDialogo(new FrmMedicoes());

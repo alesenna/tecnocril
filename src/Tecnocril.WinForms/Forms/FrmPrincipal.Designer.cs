@@ -23,6 +23,7 @@ namespace Tecnocril.WinForms.Forms
         private ToolStripMenuItem mnuOrdemServico;
         private ToolStripMenuItem mnuPedido;
         private ToolStripMenuItem mnuConsumidorFinal;
+        private ToolStripMenuItem mnuSolicitacoesApp;
 
         private ToolStripMenuItem mnuIndustria;
         private ToolStripMenuItem mnuOrdemFabricacao;
@@ -85,6 +86,7 @@ namespace Tecnocril.WinForms.Forms
         private Button btnOrdemServico;
         private Button btnPedido;
         private Button btnConsumidorFinal;
+        private Button btnSolicitacoesApp;
 
         private Button btnCadMedicao;
         private Button btnMedicoesObra;
@@ -178,9 +180,11 @@ namespace Tecnocril.WinForms.Forms
             this.mnuOrdemServico = new ToolStripMenuItem("Ordem de Serviço [F2]", null, this.MnuOrdemServico_Click);
             this.mnuPedido = new ToolStripMenuItem("Pedido [F3]", null, this.MnuPedido_Click);
             this.mnuConsumidorFinal = new ToolStripMenuItem("Consumidor Final (Venda)", null, this.MnuConsumidorFinal_Click);
+            this.mnuSolicitacoesApp = new ToolStripMenuItem("Medições de Clientes (App Play Store)", null, this.MnuSolicitacoesApp_Click);
             this.mnuComercial.DropDownItems.AddRange(new ToolStripItem[]
             {
-                this.mnuProposta, this.mnuOrdemServico, this.mnuPedido, new ToolStripSeparator(), this.mnuConsumidorFinal
+                this.mnuProposta, this.mnuOrdemServico, this.mnuPedido, new ToolStripSeparator(),
+                this.mnuConsumidorFinal, new ToolStripSeparator(), this.mnuSolicitacoesApp
             });
 
             this.mnuIndustria = new ToolStripMenuItem("Estoque / Formulação");
@@ -271,13 +275,17 @@ namespace Tecnocril.WinForms.Forms
             this.pnlConteudo = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.FromArgb(244, 246, 250) };
 
             // ========== COLUNA ESQUERDA ==========
-            // Comercial (Etapa 3)
-            this.grpComercial = new GroupBox { Text = "PROPOSTA / NOTA FISCAL (ETAPA 3)", Font = new Font("Segoe UI", 9F, FontStyle.Bold), Location = new Point(22, 16), Size = new Size(620, 92) };
-            this.btnProposta = CriarBotao("PROPOSTA [F1]", 14, 28, 142, 48, this.MnuProposta_Click);
-            this.btnOrdemServico = CriarBotao("ORD. SERVIÇO [F2]", 164, 28, 142, 48, this.MnuOrdemServico_Click);
-            this.btnPedido = CriarBotao("PEDIDO [F3]", 314, 28, 142, 48, this.MnuPedido_Click);
-            this.btnConsumidorFinal = CriarBotao("CONSUMIDOR FINAL", 464, 28, 142, 48, this.MnuConsumidorFinal_Click);
-            this.grpComercial.Controls.AddRange(new Control[] { this.btnProposta, this.btnOrdemServico, this.btnPedido, this.btnConsumidorFinal });
+            // Comercial (Etapa 3 + App Clientes Play Store)
+            this.grpComercial = new GroupBox { Text = "PROPOSTA / NOTA FISCAL / APP CLIENTES", Font = new Font("Segoe UI", 9F, FontStyle.Bold), Location = new Point(22, 16), Size = new Size(620, 92) };
+            this.btnProposta = CriarBotao("PROPOSTA [F1]", 10, 28, 114, 48, this.MnuProposta_Click);
+            this.btnOrdemServico = CriarBotao("ORD. SERVIÇO\n[F2]", 130, 28, 114, 48, this.MnuOrdemServico_Click);
+            this.btnPedido = CriarBotao("PEDIDO [F3]", 250, 28, 114, 48, this.MnuPedido_Click);
+            this.btnConsumidorFinal = CriarBotao("CONSUMIDOR\nFINAL", 370, 28, 114, 48, this.MnuConsumidorFinal_Click);
+            this.btnSolicitacoesApp = CriarBotao("MEDIÇÕES APP\n(CLIENTES)", 490, 28, 118, 48, this.MnuSolicitacoesApp_Click);
+            this.btnSolicitacoesApp.BackColor = Color.FromArgb(15, 118, 110);
+            this.btnSolicitacoesApp.ForeColor = Color.White;
+            this.btnSolicitacoesApp.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 148, 136);
+            this.grpComercial.Controls.AddRange(new Control[] { this.btnProposta, this.btnOrdemServico, this.btnPedido, this.btnConsumidorFinal, this.btnSolicitacoesApp });
 
             // Consumo de Obra (Etapa 4)
             this.grpObras = new GroupBox { Text = "CONSUMO DE OBRA (ETAPA 4)", Font = new Font("Segoe UI", 9F, FontStyle.Bold), Location = new Point(22, 118), Size = new Size(620, 152) };
