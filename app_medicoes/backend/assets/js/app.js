@@ -8,7 +8,7 @@
   const STORAGE_TOKEN = 'tecnocril_med_token';
   const STORAGE_USER = 'tecnocril_med_user';
   const STORAGE_API = 'tecnocril_med_api_base';
-  const DEFAULT_ANDROID_API = 'http://10.0.2.2:5188'; // Emulador localhost (alterável na tela de login/perfil)
+  const DEFAULT_ANDROID_API = 'https://tecnocrilonline.com.br/backend'; // Servidor de produção Tecnocril (alterável na tela de login/perfil)
 
   const LOCAIS_PADRAO = [
     'Fachada frontal', 'Fachada lateral', 'Fachada fundos',
@@ -41,8 +41,16 @@
   const $ = (id) => document.getElementById(id);
 
   // ======================== CONFIGURAÇÃO DE API ============================
+  function normalizeApiBase(raw) {
+    return String(raw || '')
+      .trim()
+      .replace(/\/index\.html?$/i, '')
+      .replace(/\/+$/, '')
+      .replace(/\/api$/i, '');
+  }
+
   function getApiBase() {
-    const saved = (localStorage.getItem(STORAGE_API) || '').trim().replace(/\/+$/, '');
+    const saved = normalizeApiBase(localStorage.getItem(STORAGE_API));
     if (saved) return saved;
     // Se estiver rodando empacotado dentro do APK (file:///android_asset/... ou https://appassets.androidplatform.net/...)
     if (location.protocol === 'file:' || location.hostname === 'appassets.androidplatform.net') {
@@ -58,13 +66,14 @@
     if (elShort) elShort.textContent = label;
     const i1 = $('inpApiUrlLogin');
     const i2 = $('inpApiUrlPerfil');
-    if (i1) i1.value = localStorage.getItem(STORAGE_API) || (location.protocol === 'file:' || location.hostname === 'appassets.androidplatform.net' ? DEFAULT_ANDROID_API : '');
+    if (i1) i1.value = normalizeApiBase(localStorage.getItem(STORAGE_API)) || (location.protocol === 'file:' || location.hostname === 'appassets.androidplatform.net' ? DEFAULT_ANDROID_API : '');
     if (i2) i2.value = i1 ? i1.value : '';
   }
 
   async function apiFetch(path, options = {}) {
     const base = getApiBase();
-    const url = base ? `${base}/${path.replace(/^\/+/, '')}` : path;
+    const cleanPath = String(path || '').replace(/^\/+/, '');
+    const url = base ? `${base}/${cleanPath}` : cleanPath;
     const headers = Object.assign({ 'Accept': 'application/json' }, options.headers || {});
     if (state.token) {
       headers['Authorization'] = `Bearer ${state.token}`;
@@ -1588,14 +1597,14 @@
     );
 
     $('btnSalvarServerLogin').addEventListener('click', () => {
-      localStorage.setItem(STORAGE_API, $('inpApiUrlLogin').value.trim().replace(/\/+$/, ''));
+      localStorage.setItem(STORAGE_API, normalizeApiBase($('inpApiUrlLogin').value));
       updateServerLabels();
       $('boxServerLogin').classList.add('hidden');
       showToast('URL do servidor salva!', 'ok');
     });
 
     $('btnSalvarServerPerfil').addEventListener('click', () => {
-      localStorage.setItem(STORAGE_API, $('inpApiUrlPerfil').value.trim().replace(/\/+$/, ''));
+      localStorage.setItem(STORAGE_API, normalizeApiBase($('inpApiUrlPerfil').value));
       updateServerLabels();
       showToast('Servidor atualizado!', 'ok');
       if (isClienteMode()) loadCliObras();
