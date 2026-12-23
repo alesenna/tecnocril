@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="TecnocrilDS">
+      <ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local Connection */</ConnectString></ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="HeaderDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="PropN"><DataField>PropN</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="DataTexto"><DataField>DataTexto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="RazaoSocial"><DataField>RazaoSocial</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Obra"><DataField>Obra</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="TxtAdendo">
+            <CanGrow>true</CanGrow>
+            <Top>0.3cm</Top><Left>0.2cm</Left><Height>17.8cm</Height><Width>18.6cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>="ADENDO À PROPOSTA Nº " &amp; First(Fields!PropN.Value, "HeaderDS") &amp; "         DATA: ____/____/______"</Value><Style><FontFamily>Arial</FontFamily><FontSize>13pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>4pt</SpaceBefore><TextRuns><TextRun><Value>Documento Interno - Instruções para Faturamento e Cobrança.</Value><Style><FontFamily>Arial</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>10pt</SpaceBefore><TextRuns><TextRun><Value>Dados para faturamento:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>(    ) conforme proposta.    (    ) outros: _____________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>_________________________________________________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>8pt</SpaceBefore><TextRuns><TextRun><Value>Entrega da Fatura:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>(    ) escritório.    (    ) Obra.    (    ) outro endereço: ________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>8pt</SpaceBefore><TextRuns><TextRun><Value>Município da Obra:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>(    ) Belo Horizonte    (    ) outros: _________________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>8pt</SpaceBefore><TextRuns><TextRun><Value>Dados para Cobrança:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>(    ) Bancária.    (    ) em carteira. Endereço recebimento: _____________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>_________________________________________________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>8pt</SpaceBefore><TextRuns><TextRun><Value>Procedimento interno do cliente:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>(    ) Não há.    (    ) há, qual: _____________________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>_________________________________________________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>8pt</SpaceBefore><TextRuns><TextRun><Value>Retenções na Fatura:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>(    ) INSS    (    ) outros. Especificar: _______________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>8pt</SpaceBefore><TextRuns><TextRun><Value>Condições especiais para medições:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>_________________________________________________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>_________________________________________________________________________________________</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+          </Textbox>
+
+          <!-- Tabela manual (Relprop03) -->
+          <Rectangle Name="RectTabelaManual">
+            <Top>18.4cm</Top><Left>0.2cm</Left><Height>5.2cm</Height><Width>18.6cm</Width>
+            <ReportItems>
+              <Textbox Name="TMH1"><Top>0cm</Top><Left>0cm</Left><Height>0.7cm</Height><Width>2.8cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>METROS</Value><Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#EEEEEE</BackgroundColor><RightBorder><Style>Solid</Style></RightBorder><BottomBorder><Style>Solid</Style></BottomBorder><PaddingTop>2pt</PaddingTop></Style></Textbox>
+              <Textbox Name="TMH2"><Top>0cm</Top><Left>2.8cm</Left><Height>0.7cm</Height><Width>9.6cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>MATERIAL CONTRATADO CONFORME ESTIMATIVA</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#EEEEEE</BackgroundColor><RightBorder><Style>Solid</Style></RightBorder><BottomBorder><Style>Solid</Style></BottomBorder><PaddingTop>2pt</PaddingTop></Style></Textbox>
+              <Textbox Name="TMH3"><Top>0cm</Top><Left>12.4cm</Left><Height>0.7cm</Height><Width>3.4cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>COR</Value><Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#EEEEEE</BackgroundColor><RightBorder><Style>Solid</Style></RightBorder><BottomBorder><Style>Solid</Style></BottomBorder><PaddingTop>2pt</PaddingTop></Style></Textbox>
+              <Textbox Name="TMH4"><Top>0cm</Top><Left>15.8cm</Left><Height>0.7cm</Height><Width>2.8cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>CARTELA</Value><Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#EEEEEE</BackgroundColor><BottomBorder><Style>Solid</Style></BottomBorder><PaddingTop>2pt</PaddingTop></Style></Textbox>
+              <Line Name="LV1"><Top>0.7cm</Top><Left>2.8cm</Left><Height>4.5cm</Height><Width>0cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LV2"><Top>0.7cm</Top><Left>12.4cm</Left><Height>4.5cm</Height><Width>0cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LV3"><Top>0.7cm</Top><Left>15.8cm</Left><Height>4.5cm</Height><Width>0cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LH1"><Top>1.45cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LH2"><Top>2.20cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LH3"><Top>2.95cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LH4"><Top>3.70cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LH5"><Top>4.45cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+            </ReportItems>
+            <Style><Border><Style>Solid</Style><Width>1.5pt</Width></Border></Style>
+          </Rectangle>
+
+          <!-- Outras Observações -->
+          <Textbox Name="TxtOutrasObsLbl">
+            <Top>23.9cm</Top><Left>0.2cm</Left><Height>0.6cm</Height><Width>18.6cm</Width>
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>Outras Observações:</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+          </Textbox>
+          <Rectangle Name="RectObsBox">
+            <Top>24.55cm</Top><Left>0.2cm</Left><Height>2.6cm</Height><Width>18.6cm</Width>
+            <ReportItems>
+              <Line Name="LO1"><Top>0.65cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LO2"><Top>1.30cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+              <Line Name="LO3"><Top>1.95cm</Top><Left>0cm</Left><Height>0cm</Height><Width>18.6cm</Width><Style><Border><Style>Solid</Style></Border></Style></Line>
+            </ReportItems>
+            <Style><Border><Style>Solid</Style><Width>1.5pt</Width></Border></Style>
+          </Rectangle>
+        </ReportItems>
+        <Height>27.4cm</Height>
+      </Body>
+      <Width>19.0cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <LeftMargin>1.0cm</LeftMargin>
+        <RightMargin>1.0cm</RightMargin>
+        <TopMargin>1.0cm</TopMargin>
+        <BottomMargin>1.0cm</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>

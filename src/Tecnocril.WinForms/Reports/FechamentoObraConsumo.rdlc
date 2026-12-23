@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="TecnocrilDS">
+      <ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local Connection */</ConnectString></ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="HeaderDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="Logo"><DataField>Logo</DataField><rd:TypeName>System.Byte[]</rd:TypeName></Field>
+        <Field Name="Obra"><DataField>Obra</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Endereco"><DataField>Endereco</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="PropostasTexto"><DataField>PropostasTexto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="PrevisaoKg"><DataField>PrevisaoKg</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="ConsumoMat"><DataField>ConsumoMat</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Kgrm2"><DataField>Kgrm2</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="ConsumoDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="DataTexto"><DataField>DataTexto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="PedidoN"><DataField>PedidoN</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="PropN"><DataField>PropN</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Material"><DataField>Material</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Cor"><DataField>Cor</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Entregue"><DataField>Entregue</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Devolvido"><DataField>Devolvido</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Liquido"><DataField>Liquido</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Responsavel"><DataField>Responsavel</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Image Name="ImgLogo">
+            <Source>Database</Source>
+            <Value>=First(Fields!Logo.Value, "HeaderDS")</Value>
+            <MIMEType>image/jpeg</MIMEType>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.1cm</Top><Left>0.1cm</Left><Height>1.5cm</Height><Width>3.6cm</Width>
+          </Image>
+          <Textbox Name="TxtTit">
+            <Top>0.1cm</Top><Left>3.9cm</Left><Height>1.5cm</Height><Width>23.5cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>RELATÓRIO DE CONSUMO DE MATERIAIS DA OBRA</Value><Style><FontFamily>Arial</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>2pt</SpaceBefore><TextRuns><TextRun><Value>="Obra: " &amp; First(Fields!Obra.Value, "HeaderDS") &amp; "  |  Propostas: " &amp; First(Fields!PropostasTexto.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Previsto: " &amp; Format(First(Fields!PrevisaoKg.Value, "HeaderDS"), "N2") &amp; " kg  |  Consumo Líquido: " &amp; Format(First(Fields!ConsumoMat.Value, "HeaderDS"), "N2") &amp; " kg  |  Rendimento: " &amp; Format(First(Fields!Kgrm2.Value, "HeaderDS"), "N2") &amp; " kg/m²"</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+          </Textbox>
+          <Tablix Name="TablixCons">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>2.2cm</Width></TablixColumn>
+                <TablixColumn><Width>2.0cm</Width></TablixColumn>
+                <TablixColumn><Width>2.2cm</Width></TablixColumn>
+                <TablixColumn><Width>7.0cm</Width></TablixColumn>
+                <TablixColumn><Width>2.8cm</Width></TablixColumn>
+                <TablixColumn><Width>2.4cm</Width></TablixColumn>
+                <TablixColumn><Width>2.4cm</Width></TablixColumn>
+                <TablixColumn><Width>2.4cm</Width></TablixColumn>
+                <TablixColumn><Width>3.9cm</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.58cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="CH1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Data</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Pedido</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Proposta</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Material / Revestimento</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Cor</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Entregue kg</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH7"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Devolv. kg</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH8"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Líquido kg</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CH9"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Responsável</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.48cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="CD1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!DataTexto.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!PedidoN.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!PropN.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Material.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Cor.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Entregue.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD7"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Devolvido.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD8"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Liquido.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CD9"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Responsavel.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.55cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="CT1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>TOTAIS</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT2"><Paragraphs><Paragraph><TextRuns><TextRun><Value></Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT3"><Paragraphs><Paragraph><TextRuns><TextRun><Value></Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=CountRows("ConsumoDS") &amp; " movimentações"</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT5"><Paragraphs><Paragraph><TextRuns><TextRun><Value></Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Entregue.Value)</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT7"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Devolvido.Value)</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT8"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Liquido.Value)</Value><Style><FontFamily>Arial</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="CT9"><Paragraphs><Paragraph><TextRuns><TextRun><Value></Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#F1F5F9</BackgroundColor><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy><TablixMembers><TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember><TablixMember><Group Name="Details"/></TablixMember><TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember></TablixMembers></TablixRowHierarchy>
+            <DataSetName>ConsumoDS</DataSetName>
+            <Top>1.8cm</Top><Left>0.1cm</Left><Height>1.61cm</Height><Width>27.3cm</Width>
+          </Tablix>
+        </ReportItems>
+        <Height>3.7cm</Height>
+      </Body>
+      <Width>27.5cm</Width>
+      <Page>
+        <PageHeight>21cm</PageHeight><PageWidth>29.7cm</PageWidth>
+        <LeftMargin>1cm</LeftMargin><RightMargin>1cm</RightMargin><TopMargin>1cm</TopMargin><BottomMargin>1cm</BottomMargin>
+        <PageFooter>
+          <Height>0.65cm</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="TxtRod">
+              <Top>0.05cm</Top><Left>0.1cm</Left><Height>0.5cm</Height><Width>27.3cm</Width>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Tecnocril ERP — Consumo de Obra | Emissão: " &amp; Format(Now(), "dd/MM/yyyy HH:mm") &amp; "  |  Página " &amp; Globals!PageNumber &amp; " de " &amp; Globals!TotalPages</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize><Color>#555555</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+            </Textbox>
+          </ReportItems>
+        </PageFooter>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>

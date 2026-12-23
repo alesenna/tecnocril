@@ -1,9 +1,25 @@
 # Pastas legadas e backups pesados do workspace local (nao versionar)
-backups/
-sistema/
-SIstemaTecnocril/
-tecnocrilsiteantigo/
-tecnocril_fontes_Delphi/
+/backups/
+/sistema/
+/SIstemaTecnocril/
+/tecnocrilsiteantigo/
+/tecnocril_fontes_Delphi/
+
+# Saida compilada do instalador (Inno Setup)
+src/installer/output/
+
+# Configuracoes locais com credenciais (manter apenas *.example)
+src/Tecnocril.WinForms/App.config
+src/Tecnocril.ParadoxToMySql/appsettings.local.json
+dashboard_web/config.php
+app_medicoes/backend/config.php
+
+# Build Android / Gradle (App Medicoes)
+app_medicoes/android/.gradle/
+app_medicoes/android/.idea/
+app_medicoes/android/local.properties
+app_medicoes/android/build/
+app_medicoes/android/app/build/
 
 # Build .NET / Visual Studio
 **/bin/
@@ -18,8 +34,8 @@ tecnocril_fontes_Delphi/
 packages/
 
 # Outputs temporarios da migracao
-MigracaoMySQL/relatorio_migracao.txt
-MigracaoMySQL/dump_sql/
+database/relatorio_migracao.txt
+database/dump_sql/
 *.db
 *.DB
 *.mb

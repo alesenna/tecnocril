@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <connectionStrings>
+    <!-- Copie este arquivo para App.config e informe o usuário/senha do seu ambiente local. -->
+    <add name="TecnocrilMySql"
+         connectionString="Server=localhost;Port=3306;Database=tecnocril;Uid=root;Pwd=DEFINA_SUA_SENHA;CharSet=utf8mb4;SslMode=Preferred;"
+         providerName="MySqlConnector" />
+  </connectionStrings>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8" />
+  </startup>
+</configuration>

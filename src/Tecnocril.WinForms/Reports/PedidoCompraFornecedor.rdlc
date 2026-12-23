@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources><DataSource Name="TecnocrilDS"><ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local Connection */</ConnectString></ConnectionProperties></DataSource></DataSources>
+  <DataSets>
+    <DataSet Name="HeaderDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="Logo"><DataField>Logo</DataField><rd:TypeName>System.Byte[]</rd:TypeName></Field>
+        <Field Name="Codigo"><DataField>Codigo</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="PedidoN"><DataField>PedidoN</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="NfFornecedor"><DataField>NfFornecedor</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="StatusCompra"><DataField>StatusCompra</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="DataPedido"><DataField>DataPedido</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="DataEntrega"><DataField>DataEntrega</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Fornecedor"><DataField>Fornecedor</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="CondPagto"><DataField>CondPagto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Transportadora"><DataField>Transportadora</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Obs"><DataField>Obs</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="ValorBruto"><DataField>ValorBruto</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Frete"><DataField>Frete</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Ipi"><DataField>Ipi</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="TotalDesconto"><DataField>TotalDesconto</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="ValorLiquido"><DataField>ValorLiquido</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="ItensDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="DescProd"><DataField>DescProd</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Quant"><DataField>Quant</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="ValorFor"><DataField>ValorFor</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="TotalFor"><DataField>TotalFor</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Obs"><DataField>Obs</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Image Name="ImgLogo"><Source>Database</Source><Value>=First(Fields!Logo.Value, "HeaderDS")</Value><MIMEType>image/jpeg</MIMEType><Sizing>FitProportional</Sizing><Top>0.1cm</Top><Left>0.1cm</Left><Height>1.6cm</Height><Width>3.8cm</Width></Image>
+          <Textbox Name="TxtTit">
+            <Top>0.1cm</Top><Left>4.1cm</Left><Height>1.6cm</Height><Width>14.7cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>PEDIDO DE COMPRA A FORNECEDOR</Value><Style><FontFamily>Arial</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>2pt</SpaceBefore><TextRuns><TextRun><Value>="Compra Nº: " &amp; First(Fields!Codigo.Value, "HeaderDS") &amp; "  |  Pedido: " &amp; First(Fields!PedidoN.Value, "HeaderDS") &amp; "  |  NF: " &amp; First(Fields!NfFornecedor.Value, "HeaderDS") &amp; "  |  Status: " &amp; First(Fields!StatusCompra.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Data Pedido: " &amp; First(Fields!DataPedido.Value, "HeaderDS") &amp; "   |   Entrega: " &amp; First(Fields!DataEntrega.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+          </Textbox>
+          <Textbox Name="TxtForn">
+            <CanGrow>true</CanGrow>
+            <Top>1.85cm</Top><Left>0.1cm</Left><Height>1.55cm</Height><Width>18.7cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>Fornecedor: </Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun><TextRun><Value>=First(Fields!Fornecedor.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Condição de Pagamento: " &amp; First(Fields!CondPagto.Value, "HeaderDS") &amp; "   |   Transportadora: " &amp; First(Fields!Transportadora.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Observações: " &amp; First(Fields!Obs.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+            <Style><Border><Style>Solid</Style></Border><PaddingLeft>5pt</PaddingLeft><PaddingTop>3pt</PaddingTop></Style>
+          </Textbox>
+          <Tablix Name="TablixItens">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>9.6cm</Width></TablixColumn>
+                <TablixColumn><Width>2.5cm</Width></TablixColumn>
+                <TablixColumn><Width>3.1cm</Width></TablixColumn>
+                <TablixColumn><Width>3.5cm</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.58cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="IH1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Descrição do Produto / Insumo</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="IH2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Qtde</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="IH3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Unitário (R$)</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="IH4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Total (R$)</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.48cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="ID1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!DescProd.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingLeft>3pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="ID2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Quant.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><Format>N3</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="ID3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!ValorFor.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="ID4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!TotalFor.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize><Format>N2</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border><PaddingRight>3pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember/><TablixMember/><TablixMember/><TablixMember/></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy><TablixMembers><TablixMember><KeepWithGroup>After</KeepWithGroup></TablixMember><TablixMember><Group Name="Details"/></TablixMember></TablixMembers></TablixRowHierarchy>
+            <DataSetName>ItensDS</DataSetName>
+            <Top>3.6cm</Top><Left>0.1cm</Left><Height>1.06cm</Height><Width>18.7cm</Width>
+          </Tablix>
+          <Textbox Name="TxtTot">
+            <Top>4.9cm</Top><Left>0.1cm</Left><Height>1.2cm</Height><Width>18.7cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>="Bruto: " &amp; Format(First(Fields!ValorBruto.Value, "HeaderDS"), "C2") &amp; "  |  Frete: " &amp; Format(First(Fields!Frete.Value, "HeaderDS"), "C2") &amp; "  |  IPI: " &amp; Format(First(Fields!Ipi.Value, "HeaderDS"), "C2") &amp; "  |  Desconto: " &amp; Format(First(Fields!TotalDesconto.Value, "HeaderDS"), "C2")</Value><Style><FontFamily>Arial</FontFamily><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph>
+              <Paragraph><SpaceBefore>3pt</SpaceBefore><TextRuns><TextRun><Value>="VALOR LÍQUIDO DO PEDIDO: " &amp; Format(First(Fields!ValorLiquido.Value, "HeaderDS"), "C2")</Value><Style><FontFamily>Arial</FontFamily><FontSize>10.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#166534</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph>
+            </Paragraphs>
+            <Style><BackgroundColor>#F8FAFC</BackgroundColor><Border><Style>Solid</Style></Border><PaddingRight>6pt</PaddingRight><PaddingTop>3pt</PaddingTop></Style>
+          </Textbox>
+        </ReportItems>
+        <Height>6.3cm</Height>
+      </Body>
+      <Width>18.9cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth><LeftMargin>1cm</LeftMargin><RightMargin>1cm</RightMargin><TopMargin>1cm</TopMargin><BottomMargin>1cm</BottomMargin>
+        <PageFooter><Height>0.6cm</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage><ReportItems><Textbox Name="TxtRod"><Top>0.05cm</Top><Left>0.1cm</Left><Height>0.45cm</Height><Width>18.7cm</Width><Paragraphs><Paragraph><TextRuns><TextRun><Value>="Tecnocril ERP — Pedido de Compra | Emissão: " &amp; Format(Now(), "dd/MM/yyyy HH:mm")</Value><Style><FontFamily>Arial</FontFamily><FontSize>7.5pt</FontSize><Color>#555555</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs></Textbox></ReportItems></PageFooter>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>

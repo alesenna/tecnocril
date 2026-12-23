@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="TecnocrilDS">
+      <ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local Connection */</ConnectString></ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="HeaderDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="Logo"><DataField>Logo</DataField><rd:TypeName>System.Byte[]</rd:TypeName></Field>
+        <Field Name="PropN"><DataField>PropN</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="DataTexto"><DataField>DataTexto</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="RazaoSocial"><DataField>RazaoSocial</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Obra"><DataField>Obra</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Vendedor"><DataField>Vendedor</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="FotosDS">
+      <Query><DataSourceName>TecnocrilDS</DataSourceName><CommandText>/* Local Query */</CommandText></Query>
+      <Fields>
+        <Field Name="Codigo"><DataField>Codigo</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="FotoBytes"><DataField>FotoBytes</DataField><rd:TypeName>System.Byte[]</rd:TypeName></Field>
+        <Field Name="Obs"><DataField>Obs</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Image Name="ImgLogo">
+            <Source>Database</Source>
+            <Value>=First(Fields!Logo.Value, "HeaderDS")</Value>
+            <MIMEType>image/jpeg</MIMEType>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.1cm</Top><Left>0.1cm</Left><Height>1.8cm</Height><Width>4.2cm</Width>
+          </Image>
+          <Textbox Name="TxtCabFotos">
+            <CanGrow>true</CanGrow>
+            <Top>0.1cm</Top><Left>4.6cm</Left><Height>2.2cm</Height><Width>14.3cm</Width>
+            <Paragraphs>
+              <Paragraph><TextRuns><TextRun><Value>ADENDO DE FOTOS DA PROPOSTA</Value><Style><FontFamily>Arial</FontFamily><FontSize>13pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><SpaceBefore>3pt</SpaceBefore><TextRuns><TextRun><Value>="Proposta Nº: " &amp; First(Fields!PropN.Value, "HeaderDS") &amp; "    |    Data: " &amp; First(Fields!DataTexto.Value, "HeaderDS") &amp; "    |    Vendedor: " &amp; First(Fields!Vendedor.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Cliente: " &amp; First(Fields!RazaoSocial.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+              <Paragraph><TextRuns><TextRun><Value>="Obra: " &amp; First(Fields!Obra.Value, "HeaderDS")</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize></Style></TextRun></TextRuns></Paragraph>
+            </Paragraphs>
+          </Textbox>
+          <Line Name="LineTop"><Top>2.4cm</Top><Left>0.1cm</Left><Height>0cm</Height><Width>18.8cm</Width><Style><Border><Style>Solid</Style><Width>1.5pt</Width></Border></Style></Line>
+          <Tablix Name="TablixFotos">
+            <TablixBody>
+              <TablixColumns><TablixColumn><Width>18.8cm</Width></TablixColumn></TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>9.2cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Rectangle Name="RectFoto">
+                          <ReportItems>
+                            <Image Name="ImgItem">
+                              <Source>Database</Source>
+                              <Value>=Fields!FotoBytes.Value</Value>
+                              <MIMEType>image/jpeg</MIMEType>
+                              <Sizing>FitProportional</Sizing>
+                              <Top>0.3cm</Top><Left>0.6cm</Left><Height>7.6cm</Height><Width>17.6cm</Width>
+                            </Image>
+                            <Textbox Name="TxtLegenda">
+                              <CanGrow>true</CanGrow>
+                              <Top>8.05cm</Top><Left>0.4cm</Left><Height>0.9cm</Height><Width>18.0cm</Width>
+                              <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Obs.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>9.5pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                            </Textbox>
+                          </ReportItems>
+                          <Style><Border><Style>Solid</Style><Color>#CCCCCC</Color></Border></Style>
+                        </Rectangle>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember /></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy><TablixMembers><TablixMember><Group Name="Details" /></TablixMember></TablixMembers></TablixRowHierarchy>
+            <DataSetName>FotosDS</DataSetName>
+            <Top>2.7cm</Top><Left>0.1cm</Left><Height>9.2cm</Height><Width>18.8cm</Width>
+          </Tablix>
+        </ReportItems>
+        <Height>12.2cm</Height>
+      </Body>
+      <Width>19.0cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <LeftMargin>1.0cm</LeftMargin>
+        <RightMargin>1.0cm</RightMargin>
+        <TopMargin>1.0cm</TopMargin>
+        <BottomMargin>1.0cm</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>
