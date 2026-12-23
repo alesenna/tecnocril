@@ -209,21 +209,26 @@ final class ClienteAppService
         ];
     }
 
-    // ==================== CATÁLOGO PÚBLICO DE PRODUTOS (SEM CUSTOS INTERNOS!) ====================
+    // ==================== CATÁLOGO PÚBLICO DE PRODUTOS (SOMENTE COM FORMULAÇÃO, PREÇO, COR E FAIXA = N) ====================
     public function listarCatalogoProdutos(string $busca = ''): array
     {
         $q = trim($busca);
         $qLike = '%' . $q . '%';
         $stmt = $this->pdo->prepare("
-            SELECT codigomat AS codprod,
-                   COALESCE(material, '') AS material,
-                   COALESCE(cor, '') AS cor,
-                   COALESCE(cartela, '') AS cartela,
-                   COALESCE(NULLIF(TRIM(faixa), ''), 'N') AS faixa
-            FROM cad_produtos
-            WHERE UPPER(COALESCE(NULLIF(TRIM(ativo), ''), 'SIM')) NOT IN ('NAO', 'NÃO', 'N', '0')
-              AND (:q = '' OR material LIKE :ql1 OR cor LIKE :ql2)
-            ORDER BY material
+            SELECT p.codigomat AS codprod,
+                   COALESCE(p.material, '') AS material,
+                   COALESCE(p.cor, '') AS cor,
+                   COALESCE(p.cartela, '') AS cartela,
+                   COALESCE(NULLIF(TRIM(p.faixa), ''), 'N') AS faixa
+            FROM cad_produtos p
+            WHERE UPPER(COALESCE(NULLIF(TRIM(p.ativo), ''), 'SIM')) NOT IN ('NAO', 'NÃO', 'N', '0')
+              AND COALESCE(p.codformulacao, 0) > 0
+              AND EXISTS (SELECT 1 FROM prod_formulacoes f WHERE f.codformulacao = p.codformulacao)
+              AND COALESCE(p.preco, 0) > 0
+              AND NULLIF(TRIM(COALESCE(p.cor, '')), '') IS NOT NULL
+              AND UPPER(COALESCE(NULLIF(TRIM(p.faixa), ''), 'N')) = 'N'
+              AND (:q = '' OR p.material LIKE :ql1 OR p.cor LIKE :ql2)
+            ORDER BY p.material
             LIMIT 100
         ");
         $stmt->execute([':q' => $q, ':ql1' => $qLike, ':ql2' => $qLike]);

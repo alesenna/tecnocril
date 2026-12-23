@@ -11,8 +11,9 @@ namespace Tecnocril.WinForms.Forms.Cadastros
         private DataGridView dgvDados, dgvAssociados;
         private TabControl tabEditor;
         private TabPage tabDados, tabAssociados;
-        private TextBox txtCodigo, txtMaterial, txtCodCor, txtCor, txtCartela, txtBolTec, txtFaixa;
-        private NumericUpDown numPreco, numKgrM2, numMetros, numDiaHomem, numCodForm, numAssocKg;
+        private TextBox txtCodigo, txtMaterial, txtCor, txtCartela, txtBolTec, txtFaixa;
+        private ComboBox cboCor, cboFormulacao;
+        private NumericUpDown numPreco, numKgrM2, numMetros, numDiaHomem, numAssocKg;
         private CheckBox chkAtivo;
         private ComboBox cboMatAssoc;
         private Button btnVincularAssoc, btnRemoverAssoc, btnNovo, btnSalvar, btnExcluir, btnFechar;
@@ -53,33 +54,51 @@ namespace Tecnocril.WinForms.Forms.Cadastros
             this.txtMaterial = new TextBox { Location = new Point(90, 34), Size = new Size(330, 22), MaxLength = 100 };
             this.chkAtivo = new CheckBox { Text = "Ativo", AutoSize = true, Location = new Point(428, 36) };
 
-            this.txtCodCor = new TextBox { Location = new Point(14, 82), Size = new Size(92, 22), MaxLength = 20 };
-            this.txtCor = new TextBox { Location = new Point(114, 82), Size = new Size(242, 22), MaxLength = 50 };
-            this.txtCartela = new TextBox { Location = new Point(364, 82), Size = new Size(124, 22), MaxLength = 15 };
+            this.cboCor = new ComboBox
+            {
+                Location = new Point(14, 82),
+                Size = new Size(216, 22),
+                DropDownStyle = ComboBoxStyle.DropDown,
+                AutoCompleteMode = AutoCompleteMode.SuggestAppend,
+                AutoCompleteSource = AutoCompleteSource.ListItems,
+                DropDownWidth = 280
+            };
+            this.cboCor.SelectedIndexChanged += new System.EventHandler(this.CboCor_SelectedIndexChanged);
+            this.txtCor = new TextBox { Location = new Point(238, 82), Size = new Size(156, 22), MaxLength = 50 };
+            this.txtCartela = new TextBox { Location = new Point(402, 82), Size = new Size(86, 22), MaxLength = 15 };
 
-            this.numPreco = new NumericUpDown { Location = new Point(14, 130), Size = new Size(112, 22), DecimalPlaces = 2, Maximum = 9999999 };
-            this.numKgrM2 = new NumericUpDown { Location = new Point(134, 130), Size = new Size(112, 22), DecimalPlaces = 4, Maximum = 999999 };
-            this.numMetros = new NumericUpDown { Location = new Point(254, 130), Size = new Size(112, 22), DecimalPlaces = 4, Maximum = 999999 };
-            this.numDiaHomem = new NumericUpDown { Location = new Point(374, 130), Size = new Size(114, 22), DecimalPlaces = 4, Maximum = 999999 };
+            this.numPreco = new NumericUpDown { Location = new Point(14, 132), Size = new Size(112, 22), DecimalPlaces = 2, Maximum = 9999999 };
+            this.numKgrM2 = new NumericUpDown { Location = new Point(134, 132), Size = new Size(112, 22), DecimalPlaces = 4, Maximum = 999999 };
+            this.numMetros = new NumericUpDown { Location = new Point(254, 132), Size = new Size(112, 22), DecimalPlaces = 4, Maximum = 999999 };
+            this.numDiaHomem = new NumericUpDown { Location = new Point(374, 132), Size = new Size(114, 22), DecimalPlaces = 4, Maximum = 999999 };
 
-            this.txtBolTec = new TextBox { Location = new Point(14, 178), Size = new Size(232, 22), MaxLength = 30 };
-            this.txtFaixa = new TextBox { Location = new Point(254, 178), Size = new Size(80, 22), MaxLength = 1 };
-            this.numCodForm = new NumericUpDown { Location = new Point(342, 178), Size = new Size(146, 22), DecimalPlaces = 0, Maximum = 999999 };
+            this.txtBolTec = new TextBox { Location = new Point(14, 182), Size = new Size(378, 22), MaxLength = 30 };
+            this.txtFaixa = new TextBox { Location = new Point(400, 182), Size = new Size(88, 22), MaxLength = 1 };
+
+            this.cboFormulacao = new ComboBox
+            {
+                Location = new Point(14, 232),
+                Size = new Size(474, 22),
+                DropDownStyle = ComboBoxStyle.DropDown,
+                AutoCompleteMode = AutoCompleteMode.SuggestAppend,
+                AutoCompleteSource = AutoCompleteSource.ListItems,
+                DropDownHeight = 260
+            };
 
             this.tabDados.Controls.AddRange(new Control[]
             {
                 new Label { Text = "Cód.:", AutoSize = true, Location = new Point(14, 18) }, this.txtCodigo,
                 new Label { Text = "Material / Descrição *:", AutoSize = true, Location = new Point(90, 18) }, this.txtMaterial, this.chkAtivo,
-                new Label { Text = "Cód. Cor:", AutoSize = true, Location = new Point(14, 66) }, this.txtCodCor,
-                new Label { Text = "Cor:", AutoSize = true, Location = new Point(114, 66) }, this.txtCor,
-                new Label { Text = "Cartela:", AutoSize = true, Location = new Point(364, 66) }, this.txtCartela,
-                new Label { Text = "Preço (R$):", AutoSize = true, Location = new Point(14, 114) }, this.numPreco,
-                new Label { Text = "Kg/m²:", AutoSize = true, Location = new Point(134, 114) }, this.numKgrM2,
-                new Label { Text = "Metros:", AutoSize = true, Location = new Point(254, 114) }, this.numMetros,
-                new Label { Text = "Dia/Homem:", AutoSize = true, Location = new Point(374, 114) }, this.numDiaHomem,
-                new Label { Text = "Boletim Técnico:", AutoSize = true, Location = new Point(14, 162) }, this.txtBolTec,
-                new Label { Text = "Faixa:", AutoSize = true, Location = new Point(254, 162) }, this.txtFaixa,
-                new Label { Text = "Cód. Formulação:", AutoSize = true, Location = new Point(342, 162) }, this.numCodForm
+                new Label { Text = "Cor (Pesquisar Cód. / Nome):", AutoSize = true, Location = new Point(14, 66) }, this.cboCor,
+                new Label { Text = "Descrição Cor:", AutoSize = true, Location = new Point(238, 66) }, this.txtCor,
+                new Label { Text = "Cartela:", AutoSize = true, Location = new Point(402, 66) }, this.txtCartela,
+                new Label { Text = "Preço (R$):", AutoSize = true, Location = new Point(14, 116) }, this.numPreco,
+                new Label { Text = "Kg/m²:", AutoSize = true, Location = new Point(134, 116) }, this.numKgrM2,
+                new Label { Text = "Metros:", AutoSize = true, Location = new Point(254, 116) }, this.numMetros,
+                new Label { Text = "Dia/Homem:", AutoSize = true, Location = new Point(374, 116) }, this.numDiaHomem,
+                new Label { Text = "Boletim Técnico:", AutoSize = true, Location = new Point(14, 166) }, this.txtBolTec,
+                new Label { Text = "Faixa (S/N):", AutoSize = true, Location = new Point(400, 166) }, this.txtFaixa,
+                new Label { Text = "Formulação Vinculada (Pesquisar Cód. / Descrição):", AutoSize = true, Location = new Point(14, 216) }, this.cboFormulacao
             });
 
             // Aba Associados

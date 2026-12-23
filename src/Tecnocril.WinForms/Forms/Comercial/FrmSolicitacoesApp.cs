@@ -59,13 +59,16 @@ namespace Tecnocril.WinForms.Forms.Comercial
                 UiHelpers.BindSortableGrid(dgvSolicitacoes, _lista);
                 OcultarTodas(dgvSolicitacoes);
                 int i = 0;
-                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.Codigo), "Cód.", 46, displayIndex: i++);
-                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.Status), "Status", 112, displayIndex: i++);
-                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.ClienteNome), "Cliente", 140, displayIndex: i++);
-                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.TituloObra), "Obra", 150, displayIndex: i++);
-                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.TotalM2), "Total m²", 78, "N2", true, i++);
-                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.PropNGerada), "Proposta", 80, displayIndex: i++);
-                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.EnviadaEm), "Enviada em", 110, "dd/MM/yy HH:mm", false, i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.Codigo), "Cód.", 52, displayIndex: i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.Status), "Status", 124, displayIndex: i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.ClienteNome), "Cliente", 190, displayIndex: i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.ClienteTelefone), "WhatsApp / Tel.", 120, displayIndex: i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.TituloObra), "Obra", 220, displayIndex: i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.Cidade), "Cidade", 130, displayIndex: i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.TotalM2), "Total m²", 86, "N2", true, i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.ValorOrcadoVenda), "Venda Orç. (R$)", 110, "N2", true, i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.PropNGerada), "Proposta", 90, displayIndex: i++);
+                ShowCol(dgvSolicitacoes, nameof(AppClienteObraRow.EnviadaEm), "Enviada em", 120, "dd/MM/yy HH:mm", false, i++);
 
                 if (selecionarId.HasValue)
                 {

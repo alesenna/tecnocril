@@ -1110,12 +1110,17 @@ VALUES (@Cp, @P, @Mat, @M2, @Cor, @Cart, @Pr, @Kg, @Tp, @Tk, @Un, 0);",
             {
                 await conn.OpenAsync();
                 return (await conn.QueryAsync(@"
-SELECT codigomat AS codprod, COALESCE(material,'') AS material, COALESCE(cor,'') AS cor,
-       COALESCE(preco,0) AS preco, COALESCE(NULLIF(TRIM(faixa),''),'N') AS faixa
-FROM cad_produtos
-WHERE UPPER(COALESCE(NULLIF(TRIM(ativo),''),'SIM')) NOT IN ('NAO','NÃO','N','0')
-  AND (@Q='' OR material LIKE @QL OR cor LIKE @QL OR CAST(codigomat AS CHAR)=@Q)
-ORDER BY material LIMIT 60;", new { Q = q, QL = "%" + q + "%" })).Select(RowToDict).ToList();
+SELECT p.codigomat AS codprod, COALESCE(p.material,'') AS material, COALESCE(p.cor,'') AS cor,
+       COALESCE(p.preco,0) AS preco, COALESCE(NULLIF(TRIM(p.faixa),''),'N') AS faixa
+FROM cad_produtos p
+WHERE UPPER(COALESCE(NULLIF(TRIM(p.ativo),''),'SIM')) NOT IN ('NAO','NÃO','N','0')
+  AND COALESCE(p.codformulacao, 0) > 0
+  AND EXISTS (SELECT 1 FROM prod_formulacoes f WHERE f.codformulacao = p.codformulacao)
+  AND COALESCE(p.preco, 0) > 0
+  AND NULLIF(TRIM(COALESCE(p.cor, '')), '') IS NOT NULL
+  AND UPPER(COALESCE(NULLIF(TRIM(p.faixa), ''), 'N')) = 'N'
+  AND (@Q='' OR p.material LIKE @QL OR p.cor LIKE @QL OR CAST(p.codigomat AS CHAR)=@Q)
+ORDER BY p.material LIMIT 60;", new { Q = q, QL = "%" + q + "%" })).Select(RowToDict).ToList();
             }
         }
 
